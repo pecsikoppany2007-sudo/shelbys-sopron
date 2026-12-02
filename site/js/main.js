@@ -1,12 +1,13 @@
-/* Shelby's Gin Bar: a pult hét palackja egymás után kigyullad, a pince fotóin felkapcsol a villany, az itallap az adatokból épül. */
+/* Shelby's Gin Bar v9: gyertyafény a nyitóképen, hét gin egymás után kigyullad és a terem felveszi a színét,
+   a pincében képről képre felkapcsol a villany, az itallap az adatokból épül, a nyitvatartás visszaszámol. */
 (function () {
   'use strict';
   var K = window.KIT;
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
-    K.onResize(function () { ScrollTrigger.refresh(); });
-  }
+  var erinto = !K.canHover || innerWidth <= 900;
+  if (erinto) K.html.classList.add('erinto');
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  /* görgetési előrehaladás egy magas, ragadós szakaszon: 0..1 */
+  function halad(el) { var r = el.getBoundingClientRect(), h = r.height - innerHeight; return h > 0 ? clamp(-r.top / h, 0, 1) : 0; }
 
   /* itallap: [név, leírás, ár]; a név és a leírás lehet [hu, de, en] */
   var TONIK = ['Tonik', 'Tonic', 'Tonic'];
@@ -67,33 +68,165 @@
   if (K.renderHours) K.renderHours();
   most(); setInterval(most, 60000);
 
-  /* palackok: betöltés után balról jobbra kigyulladnak; kattintásra le- és felkapcsolhatók */
-  var hero = K.$('.hero'), pal = K.$$('.palack');
-  function fenyero() { hero.style.setProperty('--fenyero', (pal.filter(function (p) { return p.classList.contains('is-be'); }).length / pal.length).toFixed(3)); }
-  function kapcsol(p, be) { p.classList.toggle('is-be', be); p.setAttribute('aria-pressed', String(be)); fenyero(); }
-  pal.forEach(function (p) { p.addEventListener('click', function () { kapcsol(p, !p.classList.contains('is-be')); }); });
-  function sorban() {
-    if (K.reduced) { pal.forEach(function (p) { kapcsol(p, true); }); return; }
-    pal.forEach(function (p, i) { setTimeout(function () { if (p.getAttribute('data-kezi') !== '1') kapcsol(p, true); }, 450 + i * 300); });
+  var fut = [];
+  function frissit() { fut.forEach(function (f) { f(); }); }
+  var raf = 0;
+  addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; frissit(); }); }, { passive: true });
+  addEventListener('resize', function () { frissit(); });
+
+  /* fejléc és a hero gyertyája */
+  var fej = K.$('[data-fejlec]'), hero = K.$('.hero'), heroKep = K.$('[data-hero]'), lent = null;
+  fut.push(function () {
+    var y = scrollY, l = y > 40;
+    if (l !== lent) { lent = l; fej.classList.toggle('is-lent', l); K.html.classList.toggle('lent', l); }
+    if (y < innerHeight * 1.2) {
+      var p = clamp(y / innerHeight, 0, 1);
+      if (!K.reduced) heroKep.style.setProperty('--hy', (y * 0.32).toFixed(1) + 'px');
+      hero.style.setProperty('--hfeny', (1 - p * 0.75).toFixed(3));
+    }
+  });
+  if (!erinto && !K.reduced) {
+    var cx = 57, cy = 44, tx = 57, ty = 44, fo = 0;
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
+      if (!fo) fo = requestAnimationFrame(kovet);
+    });
+    function kovet() {
+      cx += (tx - cx) * 0.075; cy += (ty - cy) * 0.075;
+      hero.style.setProperty('--mx', cx.toFixed(2) + '%'); hero.style.setProperty('--my', cy.toFixed(2) + '%');
+      fo = (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.05) ? requestAnimationFrame(kovet) : 0;
+    }
   }
-  pal.forEach(function (p) { p.addEventListener('pointerdown', function () { p.setAttribute('data-kezi', '1'); }); });
-  var kepek = K.$$('.palack__be').map(function (im) { return im.decode ? im.decode().catch(function () {}) : Promise.resolve(); });
-  Promise.race([Promise.all(kepek), new Promise(function (r) { setTimeout(r, 2500); })]).then(sorban);
 
-  /* fejléc háttere, ha már lejjebb vagyunk */
-  var fej = K.$('[data-fejlec]'), lent = false;
-  function fejHatter() { var l = scrollY > 40; if (l !== lent) { lent = l; fej.classList.toggle('is-lent', l); } }
-  addEventListener('scroll', fejHatter, { passive: true }); fejHatter();
+  /* hét gin: görgetésre egymás után kigyulladnak, a terem felveszi a soron lévő palack színét */
+  var GIN = [
+    ['Gin Mare', '#cfe0ff', ['Olíva, kakukkfű, rozmaring, bazsalikom', 'Olive, Thymian, Rosmarin, Basilikum', 'Olive, thyme, rosemary, basil'], 2800],
+    ['The Botanist', '#fff0d6', ['Islay Dry Gin, 22 növénnyel Islay szigetéről', 'Islay Dry Gin mit 22 Pflanzen von der Insel Islay', 'Islay dry gin with 22 botanicals foraged on the island'], 0],
+    ['Bobby’s', '#f3ead8', ['Holland dry gin Schiedamból', 'Niederländischer Dry Gin aus Schiedam', 'Dutch dry gin from Schiedam'], 0],
+    ['Albert Michler', '#ffbf4d', ['Green Gin', 'Green Gin', 'Green Gin'], 0],
+    ['Tanqueray', '#4dff6a', ['London Dry Gin, 1830 óta', 'London Dry Gin, seit 1830', 'London dry gin, since 1830'], 0],
+    ['Opihr', '#ffb070', ['Kardamom, koriander, gyömbér', 'Kardamom, Koriander, Ingwer', 'Cardamom, coriander, ginger'], 2600],
+    ['Whitley Neill', '#ff3d5a', ['Málnás gin', 'Himbeer-Gin', 'Raspberry gin'], 0]
+  ];
+  var gSec = K.$('[data-ginek]'), gSor = K.$('[data-ginsor]'), gins = K.$$('.gin'), gNev = K.$('[data-ginnev]'), gLe = K.$('[data-ginle]'), gSzam = K.$('[data-ginszam]');
+  var aktiv = -1, csereT = 0;
+  function ginLe() {
+    var g = GIN[Math.max(aktiv, 0)];
+    gLe.innerHTML = K.esc(K.L(g[2])) + (g[3] ? ' <span>· ' + ar(g[3]) + ' Ft / 4 cl</span>' : '');
+  }
+  function aria(li) { li.querySelector('button').setAttribute('aria-pressed', String(li.classList.contains('is-be') && !li.classList.contains('is-ki'))); }
+  function setAktiv(i) {
+    if (i === aktiv) return;
+    aktiv = i;
+    gins.forEach(function (li, j) { var be = j <= i; if (be !== li.classList.contains('is-be')) { li.classList.toggle('is-be', be); aria(li); } });
+    gSec.style.setProperty('--aktiv', GIN[i][1]);
+    gSzam.textContent = i + 1;
+    gNev.classList.add('is-csere'); clearTimeout(csereT);
+    csereT = setTimeout(function () { gNev.textContent = GIN[i][0]; ginLe(); gNev.classList.remove('is-csere'); }, K.reduced ? 0 : 260);
+  }
+  K.onLang(ginLe);
+  gins.forEach(function (li) {
+    li.querySelector('button').addEventListener('click', function () {
+      if (!li.classList.contains('is-be')) { li.classList.add('is-be'); li.classList.remove('is-ki'); }
+      else li.classList.toggle('is-ki');
+      aria(li);
+    });
+  });
+  if (!erinto) {
+    fut.push(function () {
+      var f = halad(gSec) * (GIN.length - 0.6) - 0.2; f = clamp(f, 0, GIN.length - 1);
+      gSor.style.setProperty('--x', f.toFixed(4));
+      gins.forEach(function (li, j) { li.style.setProperty('--s', (1 - 0.48 * Math.min(1, Math.abs(j - f))).toFixed(3)); });
+      setAktiv(Math.round(f));
+    });
+  } else {
+    var gk = function () {
+      var c = gSor.scrollLeft + gSor.clientWidth / 2, best = 0, bd = 1e9;
+      gins.forEach(function (li, j) {
+        var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - c), w = li.offsetWidth || 1;
+        li.style.setProperty('--s', (1 - 0.4 * Math.min(1, d / w)).toFixed(3));
+        if (d < bd) { bd = d; best = j; }
+      });
+      setAktiv(best);
+    };
+    gSor.addEventListener('scroll', function () { requestAnimationFrame(gk); }, { passive: true });
+    gk();
+  }
 
-  /* fotók: felkapcsol a villany, amikor a kép harmada látszik */
+  /* pince: képről képre, mindegyiknél felkapcsol a villany */
+  var CAP = [['A pult', 'Die Theke', 'The bar'], ['A hátsó polc', 'Das Regal hinter der Theke', 'The back shelf'],
+    ['Fülke a boltív alatt', 'Nische unter dem Gewölbe', 'A niche under the vault'], ['Gyertya és gin a fülkében', 'Kerze und Gin in der Nische', 'Candle and gin in the niche'],
+    ['A pult, a téglaboltozat alatt', 'Die Theke unter dem Ziegelgewölbe', 'The counter under the brick vault']];
+  var pSec = K.$('[data-pince]'), pk = K.$$('.pince__kep'), pFel = K.$('[data-pfelirat]'), pAkt = -1;
+  function pFelirat() { if (pAkt >= 0) pFel.textContent = K.L(CAP[pAkt]); }
+  K.onLang(pFelirat);
+  if (!erinto) {
+    fut.push(function () {
+      var p = halad(pSec) * pk.length, i = clamp(Math.floor(p), 0, pk.length - 1);
+      pk[i].style.setProperty('--pp', clamp(p - i, 0, 1).toFixed(3));
+      if (i !== pAkt) { pAkt = i; pk.forEach(function (f, j) { f.classList.toggle('is-be', j === i); }); pFelirat(); }
+    });
+  }
+
+  /* felkapcsolás, amikor a kép harmada látszik (érintős pince, ajtó) */
   var io = 'IntersectionObserver' in window && !K.reduced ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-be'); io.unobserve(e.target); } });
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-lat'); io.unobserve(e.target); } });
   }, { threshold: 0.3 }) : null;
-  K.$$('.kep').forEach(function (k) { if (io) io.observe(k); else k.classList.add('is-be'); });
+  K.$$(erinto ? '.pince__kep, .kep' : '.kep').forEach(function (k) { if (io) io.observe(k); else k.classList.add('is-lat'); });
 
+  /* itallap: a bal oldali kép a kategóriához igazodik */
+  var ik = K.$$('[data-ik]'), IKAT = [0, 1, 2, 3, 3];
+  function kepKat(i) { ik.forEach(function (im, j) { im.classList.toggle('is-be', j === IKAT[i]); }); }
+  var katIo = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) kepKat(+e.target.getAttribute('data-kat')); });
+  }, { rootMargin: '-45% 0px -45% 0px' }) : null;
+  function katFigyel() { K.$$('.kat').forEach(function (k, i) { k.setAttribute('data-kat', i); if (katIo) katIo.observe(k); }); }
+  katFigyel(); K.onLang(function () { if (katIo) katIo.disconnect(); katFigyel(); });
+
+  /* vélemények: egyszerre egy nagy idézet, magától lapoz, amíg valaki rá nem kattint */
+  var idz = K.$$('.idezet'), igb = K.$$('[data-idezetgombok] button'), iAkt = 0, iT = 0;
+  function idezet(i) { iAkt = i; idz.forEach(function (q, j) { q.classList.toggle('is-be', j === i); }); igb.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); }); }
+  igb.forEach(function (b, j) { b.addEventListener('click', function () { clearInterval(iT); idezet(j); }); });
+  if (!K.reduced) iT = setInterval(function () { idezet((iAkt + 1) % idz.length); }, 7000);
+
+  /* ma este: nagy sor és visszaszámlálás */
+  var ON = ['vasárnap', 'hétfőn', 'kedden', 'szerdán', 'csütörtökön', 'pénteken', 'szombaton'];
+  function mins(s) { var p = s.split(':'); return +p[0] * 60 + +p[1]; }
+  function hm(m) { m = m === 1440 ? 1440 : m % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+  function ig(t) {
+    var m = mins(t);
+    if (m === 1440) return ['éjfélig', 'bis Mitternacht', 'until midnight'];
+    if (m > 1440) { var o = Math.floor((m - 1440) / 60); return ['hajnali ' + o + '-ig', 'bis ' + o + ' Uhr nachts', 'until ' + o + ' am']; }
+    return [hm(m) + '-ig', 'bis ' + hm(m), 'until ' + hm(m)];
+  }
+  function ido(r) {
+    var o = Math.floor(r / 60), p = r % 60;
+    return [(o ? o + ' óra ' : '') + p + ' perc', (o ? o + ' Std. ' : '') + p + ' Min.', (o ? o + ' h ' : '') + p + ' min'];
+  }
+  var dMa = K.$('[data-ma]'), dHatra = K.$('[data-hatra]');
+  function maEste() {
+    if (!dMa || !K.openStatus) return;
+    var s = K.openStatus(), b = K.bud(), r, t, h;
+    if (s.open) {
+      var x = ig(s.till); t = ['Most nyitva, ' + x[0], 'Jetzt geöffnet, ' + x[1], 'Open now, ' + x[2]];
+      r = mins(s.till) - b.m; if (r >= 1440) r -= 1440;
+      h = ido(r); h = ['Zárásig még ' + h[0], 'Noch ' + h[1] + ' bis Schluss', 'Closing in ' + h[2]];
+    } else if (s.when >= 0) {
+      var at = hm(mins(s.at));
+      if (s.when === 0) t = ['Ma este ' + at + '-kor nyitunk', 'Heute ab ' + at + ' geöffnet', 'Open tonight from ' + at];
+      else if (s.when === 1) t = ['Ma zárva, holnap ' + at + '-kor nyitunk', 'Heute geschlossen, morgen ab ' + at, 'Closed today, open tomorrow from ' + at];
+      else t = ['Ma zárva, ' + ON[s.day] + ' ' + at + '-kor nyitunk', 'Heute geschlossen, ' + K.DAYS[s.day][1] + ' ab ' + at, 'Closed today, open ' + K.DAYS[s.day][2] + ' from ' + at];
+      r = s.when * 1440 + mins(s.at) - b.m;
+      h = r < 1440 ? ido(r) : null;
+      h = h ? ['Nyitásig még ' + h[0], 'Noch ' + h[1] + ' bis zur Öffnung', 'Opening in ' + h[2]] : ['', '', ''];
+    } else { t = ['', '', '']; h = ['', '', '']; }
+    dMa.textContent = K.L(t); dHatra.textContent = K.L(h);
+  }
+  K.onLang(maEste); maEste(); setInterval(maEste, 30000);
+
+  frissit();
   K.startSmooth();
   K.startCursor({ photo: '.kep img' });
-  K.splitLines();
   K.html.classList.add('intro-done');
   window.__kitReady = true;
 })();
