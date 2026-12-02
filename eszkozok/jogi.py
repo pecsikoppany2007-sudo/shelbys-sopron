@@ -236,6 +236,7 @@ def build(indexed=False):
 <meta name="description" content="{nev}: impresszum, adatkezelési tájékoztató, sütik.">
 {robots}<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/kit.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
 .jogi{{max-width:760px;margin:0 auto;padding:48px 16px 96px}}
 .jogi h1{{font:400 clamp(2rem,6vw,3.2rem)/1.1 var(--betu-cim);margin:.4em 0 .3em}}
