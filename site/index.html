@@ -32,10 +32,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </script>
 <link rel="preload" href="fonts/brygada-1918-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-1400.webp" imagesrcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w" imagesizes="100vw" media="(min-width: 701px)">
-<link rel="preload" as="image" href="img/herom-900.webp" imagesrcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w" imagesizes="100vw" media="(max-width: 700px)">
+<link rel="preload" as="image" href="img/hero-1400.webp" imagesrcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" imagesizes="(min-aspect-ratio: 16/9) 100vw, 178vh" media="(orientation: landscape)">
+<link rel="preload" as="image" href="img/herom-900.webp" imagesrcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" imagesizes="80vh" media="(orientation: portrait)">
 <link rel="stylesheet" href="css/kit.css?v=9">
-<link rel="stylesheet" href="css/style.css?v=9b">
+<link rel="stylesheet" href="css/style.css?v=9c">
 </head>
 <body>
 <a class="skip" href="#tartalom" data-i18n="skip">Ugrás a tartalomra</a>
@@ -62,15 +62,15 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
   <section class="hero" id="top" aria-labelledby="h1">
     <div class="hero__kep" data-hero>
       <picture>
-        <source media="(max-width: 700px)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w" sizes="100vw" width="1400" height="1750">
-        <img class="hero__alap" src="img/hero-1400.webp" srcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high" alt="A pult este: elöl a Shelby’s Gin Bar itallapja, egy Oude Genever palack és két metszett kristálypohár, mögöttük vörösen világító polcok" data-i18n-attr="alt:altHero">
+        <source media="(orientation: portrait)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" sizes="80vh" width="1400" height="1750">
+        <img class="hero__alap" src="img/hero-1400.webp" srcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" fetchpriority="high" alt="A pult este: elöl a Shelby’s Gin Bar itallapja, egy Oude Genever palack és két metszett kristálypohár, mögöttük vörösen világító polcok" data-i18n-attr="alt:altHero">
       </picture>
       <picture class="hero__vilag" aria-hidden="true">
-        <source media="(max-width: 700px)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w" sizes="100vw" width="1400" height="1750">
-        <img src="img/hero-1400.webp" srcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="">
+        <source media="(orientation: portrait)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" sizes="80vh" width="1400" height="1750">
+        <img src="img/hero-1400.webp" srcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" alt="">
       </picture>
       <picture class="hero__fenyek" aria-hidden="true">
-        <source media="(max-width: 700px)" srcset="img/herom-feny-900.webp" width="900" height="1125">
+        <source media="(orientation: portrait)" srcset="img/herom-feny-900.webp" width="900" height="1125">
         <img src="img/hero-feny-1400.webp" width="1400" height="788" alt="">
       </picture>
     </div>
@@ -87,40 +87,48 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
         <p data-i18n="ginekP">A pulton álló palackokban fényfüzér ég. Kattintással lekapcsolhatja őket.</p>
       </div>
       <div class="ginek__szin" aria-hidden="true"></div>
+      <div class="ginek__pult" aria-hidden="true"></div>
       <ol class="ginek__sor" data-ginsor>
         <li class="gin" style="--ar:0.4059;--szin:#cfe0ff;--i:0" data-gin="0">
           <button class="gin__palack" type="button" aria-pressed="false" aria-label="Gin Mare">
-            <img src="img/palack-ginmare-be-560.webp" srcset="img/palack-ginmare-be-560.webp 227w, img/palack-ginmare-be-1100.webp 446w" sizes="(min-width: 901px) 292px, 154px" width="227" height="560" alt="" loading="lazy" decoding="async">
+            <img src="img/palack-ginmare-be-560.webp" srcset="img/palack-ginmare-be-560.webp 227w, img/palack-ginmare-be-1100.webp 446w, img/palack-ginmare-be-1400.webp 568w" sizes="(min-width: 901px) 252px, 170px" width="227" height="560" alt="" loading="lazy" decoding="async">
+            <img class="gin__tukor" aria-hidden="true" src="img/palack-ginmare-be-560.webp" srcset="img/palack-ginmare-be-560.webp 227w, img/palack-ginmare-be-1100.webp 446w, img/palack-ginmare-be-1400.webp 568w" sizes="(min-width: 901px) 252px, 170px" width="227" height="560" alt="" loading="lazy" decoding="async">
           </button>
         </li>
         <li class="gin" style="--ar:0.3131;--szin:#fff0d6;--i:1" data-gin="1">
           <button class="gin__palack" type="button" aria-pressed="false" aria-label="The Botanist">
-            <img src="img/palack-botanist-be-560.webp" srcset="img/palack-botanist-be-560.webp 175w, img/palack-botanist-be-1100.webp 344w" sizes="(min-width: 901px) 225px, 119px" width="175" height="560" alt="" loading="lazy" decoding="async">
+            <img src="img/palack-botanist-be-560.webp" srcset="img/palack-botanist-be-560.webp 175w, img/palack-botanist-be-1100.webp 344w, img/palack-botanist-be-1400.webp 438w" sizes="(min-width: 901px) 194px, 132px" width="175" height="560" alt="" loading="lazy" decoding="async">
+            <img class="gin__tukor" aria-hidden="true" src="img/palack-botanist-be-560.webp" srcset="img/palack-botanist-be-560.webp 175w, img/palack-botanist-be-1100.webp 344w, img/palack-botanist-be-1400.webp 438w" sizes="(min-width: 901px) 194px, 132px" width="175" height="560" alt="" loading="lazy" decoding="async">
           </button>
         </li>
         <li class="gin" style="--ar:0.2593;--szin:#f3ead8;--i:2" data-gin="2">
           <button class="gin__palack" type="button" aria-pressed="false" aria-label="Bobby’s">
-            <img src="img/palack-bobbys-be-560.webp" srcset="img/palack-bobbys-be-560.webp 145w, img/palack-bobbys-be-1100.webp 285w" sizes="(min-width: 901px) 187px, 99px" width="145" height="560" alt="" loading="lazy" decoding="async">
+            <img src="img/palack-bobbys-be-560.webp" srcset="img/palack-bobbys-be-560.webp 145w, img/palack-bobbys-be-1100.webp 285w, img/palack-bobbys-be-1400.webp 363w" sizes="(min-width: 901px) 161px, 109px" width="145" height="560" alt="" loading="lazy" decoding="async">
+            <img class="gin__tukor" aria-hidden="true" src="img/palack-bobbys-be-560.webp" srcset="img/palack-bobbys-be-560.webp 145w, img/palack-bobbys-be-1100.webp 285w, img/palack-bobbys-be-1400.webp 363w" sizes="(min-width: 901px) 161px, 109px" width="145" height="560" alt="" loading="lazy" decoding="async">
           </button>
         </li>
         <li class="gin" style="--ar:0.3732;--szin:#ffbf4d;--i:3" data-gin="3">
           <button class="gin__palack" type="button" aria-pressed="false" aria-label="Albert Michler">
-            <img src="img/palack-michler-be-560.webp" srcset="img/palack-michler-be-560.webp 209w, img/palack-michler-be-1100.webp 411w" sizes="(min-width: 901px) 269px, 142px" width="209" height="560" alt="" loading="lazy" decoding="async">
+            <img src="img/palack-michler-be-560.webp" srcset="img/palack-michler-be-560.webp 209w, img/palack-michler-be-1100.webp 411w, img/palack-michler-be-1400.webp 523w" sizes="(min-width: 901px) 231px, 157px" width="209" height="560" alt="" loading="lazy" decoding="async">
+            <img class="gin__tukor" aria-hidden="true" src="img/palack-michler-be-560.webp" srcset="img/palack-michler-be-560.webp 209w, img/palack-michler-be-1100.webp 411w, img/palack-michler-be-1400.webp 523w" sizes="(min-width: 901px) 231px, 157px" width="209" height="560" alt="" loading="lazy" decoding="async">
           </button>
         </li>
         <li class="gin" style="--ar:0.3571;--szin:#4dff6a;--i:4" data-gin="4">
           <button class="gin__palack" type="button" aria-pressed="false" aria-label="Tanqueray">
-            <img src="img/palack-tanqueray-be-560.webp" srcset="img/palack-tanqueray-be-560.webp 200w, img/palack-tanqueray-be-1100.webp 393w" sizes="(min-width: 901px) 257px, 136px" width="200" height="560" alt="" loading="lazy" decoding="async">
+            <img src="img/palack-tanqueray-be-560.webp" srcset="img/palack-tanqueray-be-560.webp 200w, img/palack-tanqueray-be-1100.webp 393w, img/palack-tanqueray-be-1400.webp 500w" sizes="(min-width: 901px) 221px, 150px" width="200" height="560" alt="" loading="lazy" decoding="async">
+            <img class="gin__tukor" aria-hidden="true" src="img/palack-tanqueray-be-560.webp" srcset="img/palack-tanqueray-be-560.webp 200w, img/palack-tanqueray-be-1100.webp 393w, img/palack-tanqueray-be-1400.webp 500w" sizes="(min-width: 901px) 221px, 150px" width="200" height="560" alt="" loading="lazy" decoding="async">
           </button>
         </li>
         <li class="gin" style="--ar:0.4307;--szin:#ffb070;--i:5" data-gin="5">
           <button class="gin__palack" type="button" aria-pressed="false" aria-label="Opihr">
-            <img src="img/palack-opihr-be-560.webp" srcset="img/palack-opihr-be-560.webp 241w, img/palack-opihr-be-1100.webp 474w" sizes="(min-width: 901px) 310px, 164px" width="241" height="560" alt="" loading="lazy" decoding="async">
+            <img src="img/palack-opihr-be-560.webp" srcset="img/palack-opihr-be-560.webp 241w, img/palack-opihr-be-1100.webp 474w, img/palack-opihr-be-1400.webp 603w" sizes="(min-width: 901px) 267px, 181px" width="241" height="560" alt="" loading="lazy" decoding="async">
+            <img class="gin__tukor" aria-hidden="true" src="img/palack-opihr-be-560.webp" srcset="img/palack-opihr-be-560.webp 241w, img/palack-opihr-be-1100.webp 474w, img/palack-opihr-be-1400.webp 603w" sizes="(min-width: 901px) 267px, 181px" width="241" height="560" alt="" loading="lazy" decoding="async">
           </button>
         </li>
         <li class="gin" style="--ar:0.3532;--szin:#ff3d5a;--i:6" data-gin="6">
           <button class="gin__palack" type="button" aria-pressed="false" aria-label="Whitley Neill">
-            <img src="img/palack-whitley-be-560.webp" srcset="img/palack-whitley-be-560.webp 198w, img/palack-whitley-be-1100.webp 389w" sizes="(min-width: 901px) 254px, 134px" width="198" height="560" alt="" loading="lazy" decoding="async">
+            <img src="img/palack-whitley-be-560.webp" srcset="img/palack-whitley-be-560.webp 198w, img/palack-whitley-be-1100.webp 389w, img/palack-whitley-be-1400.webp 495w" sizes="(min-width: 901px) 219px, 148px" width="198" height="560" alt="" loading="lazy" decoding="async">
+            <img class="gin__tukor" aria-hidden="true" src="img/palack-whitley-be-560.webp" srcset="img/palack-whitley-be-560.webp 198w, img/palack-whitley-be-1100.webp 389w, img/palack-whitley-be-1400.webp 495w" sizes="(min-width: 901px) 219px, 148px" width="198" height="560" alt="" loading="lazy" decoding="async">
           </button>
         </li>
       </ol>
@@ -128,17 +136,18 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
         <p class="ginek__szam"><span data-ginszam>1</span> / 7</p>
         <p class="ginek__nev" data-ginnev>Gin Mare</p>
         <p class="ginek__le" data-ginle></p>
+        <p class="ginek__titok" data-i18n="titok">Mind a hét palackot lekapcsolta. A többi negyvenhárom a pult mögött ég tovább.</p>
       </div>
     </div>
   </section>
 
   <section class="pince" id="pince" aria-labelledby="pinceH" data-pince>
     <div class="pince__ragad">
-      <figure class="pince__kep is-be" data-pk="0"><img src="img/p-pult-1400.webp" srcset="img/p-pult-1400.webp 1400w, img/p-pult-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="A pult: mögötte vörösen világító polcok ginnel, fölötte lógó poharak, előtte a vörös fényű pultlap" data-i18n-attr="alt:altPult"></figure>
-      <figure class="pince__kep" data-pk="1"><img src="img/p-polc-1400.webp" srcset="img/p-polc-1400.webp 1400w, img/p-polc-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="A vörösen világító hátsó polc, fölötte fejjel lefelé lógó talpas poharak" data-i18n-attr="alt:altPolc"></figure>
-      <figure class="pince__kep" data-pk="2"><img src="img/p-fulke-1400.webp" srcset="img/p-fulke-1400.webp 1400w, img/p-fulke-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Kőfülke a boltív alatt: talpas pohárban gin-tonik, mellette lámpás, mécsesek és egy fehér Amuerte palack" data-i18n-attr="alt:altFulke"></figure>
-      <figure class="pince__kep" data-pk="3"><img src="img/p-gyertya-1400.webp" srcset="img/p-gyertya-1400.webp 1400w, img/p-gyertya-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Gyertyatartó egy kőfülkében, előtte sorban Amuerte, Brockmans és Hendrick’s palackok" data-i18n-attr="alt:altGyertya"></figure>
-      <figure class="pince__kep" data-pk="4"><img src="img/p-boltiv-1400.webp" srcset="img/p-boltiv-1400.webp 1400w, img/p-boltiv-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Négy gin a pulton, Tanqueray Royale, Ginato, Windspiel és Macaronesian White, fölöttük téglaboltozat és kovácsoltvas csillár" data-i18n-attr="alt:altBoltiv"></figure>
+      <figure class="pince__kep is-be" data-pk="0"><img src="img/p-pult-1400.webp" srcset="img/p-pult-1400.webp 1400w, img/p-pult-2400.webp 2400w, img/p-pult-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="A pult: mögötte vörösen világító polcok ginnel, fölötte lógó poharak, előtte a vörös fényű pultlap" data-i18n-attr="alt:altPult"></figure>
+      <figure class="pince__kep" data-pk="1"><img src="img/p-polc-1400.webp" srcset="img/p-polc-1400.webp 1400w, img/p-polc-2400.webp 2400w, img/p-polc-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="A vörösen világító hátsó polc, fölötte fejjel lefelé lógó talpas poharak" data-i18n-attr="alt:altPolc"></figure>
+      <figure class="pince__kep" data-pk="2"><img src="img/p-fulke-1400.webp" srcset="img/p-fulke-1400.webp 1400w, img/p-fulke-2400.webp 2400w, img/p-fulke-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="Kőfülke a boltív alatt: talpas pohárban gin-tonik, mellette lámpás, mécsesek és egy fehér Amuerte palack" data-i18n-attr="alt:altFulke"></figure>
+      <figure class="pince__kep" data-pk="3"><img src="img/p-gyertya-1400.webp" srcset="img/p-gyertya-1400.webp 1400w, img/p-gyertya-2400.webp 2400w, img/p-gyertya-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="Gyertyatartó egy kőfülkében, előtte sorban Amuerte, Brockmans és Hendrick’s palackok" data-i18n-attr="alt:altGyertya"></figure>
+      <figure class="pince__kep" data-pk="4"><img src="img/p-boltiv-1400.webp" srcset="img/p-boltiv-1400.webp 1400w, img/p-boltiv-2400.webp 2400w, img/p-boltiv-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="Négy gin a pulton, Tanqueray Royale, Ginato, Windspiel és Macaronesian White, fölöttük téglaboltozat és kovácsoltvas csillár" data-i18n-attr="alt:altBoltiv"></figure>
       <div class="pince__szoveg">
         <h2 id="pinceH" data-i18n="pinceH">Lent a pincében</h2>
         <p data-i18n="pinceP">Az utcai ajtóból lépcső visz le a boltíves pincébe. A falak kőből és téglából vannak, a pult mögött vörös fény ég, a fülkékben gyertya és gin. Nyáron is hűvös marad.</p>
@@ -152,10 +161,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
       <h2 id="itallapH" data-i18n="itallapH">Itallap</h2>
       <p data-i18n="itallapP">Az árak forintban, a bárban használt itallap szerint, és változhatnak. A többi ginről a pultnál kérdezzen.</p>
       <div class="itallap__kepek" aria-hidden="true">
-        <img class="is-be" data-ik="0" src="img/i-gt-900.webp" width="900" height="1125" loading="lazy" decoding="async" alt="">
-        <img data-ik="1" src="img/i-polc-900.webp" width="900" height="1125" loading="lazy" decoding="async" alt="">
-        <img data-ik="2" src="img/i-koktel-900.webp" width="900" height="1125" loading="lazy" decoding="async" alt="">
-        <img data-ik="3" src="img/i-narancs-900.webp" width="900" height="1125" loading="lazy" decoding="async" alt="">
+        <img class="is-be" data-ik="0" src="img/i-gt-900.webp" srcset="img/i-gt-900.webp 900w, img/i-gt-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
+        <img data-ik="1" src="img/i-polc-900.webp" srcset="img/i-polc-900.webp 900w, img/i-polc-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
+        <img data-ik="2" src="img/i-koktel-900.webp" srcset="img/i-koktel-900.webp 900w, img/i-koktel-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
+        <img data-ik="3" src="img/i-narancs-900.webp" srcset="img/i-narancs-900.webp 900w, img/i-narancs-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
       </div>
     </div>
     <div class="itallap__lista" data-itallap></div>
@@ -181,7 +190,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
     <p class="nyitva__ma" data-ma></p>
     <p class="nyitva__hatra" data-hatra></p>
     <div class="nyitva__racs">
-      <figure class="nyitva__ajto"><img src="img/ajto-800.webp" srcset="img/ajto-800.webp 800w, img/ajto-1100.webp 1100w" sizes="(min-width: 901px) 30vw, 100vw" width="1100" height="1953" loading="lazy" decoding="async" alt="A bár bejárata este a Várkerületen: sötét faajtó, fölötte aranyszínű Shelby’s Gin Bar felirat" data-i18n-attr="alt:altAjto"></figure>
+      <figure class="nyitva__ajto"><img src="img/ajto-800.webp" srcset="img/ajto-800.webp 800w, img/ajto-1100.webp 1100w, img/ajto-1600.webp 1600w" sizes="(min-width: 901px) 30vw, 100vw" width="1100" height="1953" loading="lazy" decoding="async" alt="A bár bejárata este a Várkerületen: sötét faajtó, fölötte aranyszínű Shelby’s Gin Bar felirat" data-i18n-attr="alt:altAjto"></figure>
       <div class="nyitva__adat">
         <div data-nyitvatartas><table><caption class="sr" data-i18n="nyitvaCap">Nyitvatartás</caption><tbody></tbody></table>
         <ul class="kivetelek" data-kivetelek hidden></ul></div>
@@ -209,11 +218,11 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </footer>
 
 <script src="js/oldal.js"></script>
-<script src="js/szovegek.js?v=9b"></script>
+<script src="js/szovegek.js?v=9c"></script>
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/kit.js?v=9b" defer></script>
-<script src="js/main.js?v=9b" defer></script>
+<script src="js/kit.js?v=9c" defer></script>
+<script src="js/main.js?v=9c" defer></script>
 </body>
 </html>

@@ -7,7 +7,14 @@
   if (erinto) K.html.classList.add('erinto');
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   /* görgetési előrehaladás egy magas, ragadós szakaszon: 0..1 */
-  function halad(el) { var r = el.getBoundingClientRect(), h = r.height - innerHeight; return h > 0 ? clamp(-r.top / h, 0, 1) : 0; }
+  /* a ragadós szakaszok helye gyorsítótárban: görgetés közben nincs layout-olvasás */
+  var poz = [];
+  function meres() { poz.forEach(function (p) { var r = p.el.getBoundingClientRect(); p.t = r.top + scrollY; p.h = r.height; }); }
+  function halad(el) {
+    var p = null; for (var i = 0; i < poz.length; i++) if (poz[i].el === el) p = poz[i];
+    if (!p) { p = { el: el }; poz.push(p); meres(); }
+    var h = p.h - innerHeight; return h > 0 ? clamp((scrollY - p.t) / h, 0, 1) : 0;
+  }
 
   /* itallap: [név, leírás, ár]; a név és a leírás lehet [hu, de, en] */
   var TONIK = ['Tonik', 'Tonic', 'Tonic'];
@@ -72,7 +79,15 @@
   function frissit() { fut.forEach(function (f) { f(); }); }
   var raf = 0;
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; frissit(); }); }, { passive: true });
-  addEventListener('resize', function () { frissit(); });
+  addEventListener('resize', function () { meres(); frissit(); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { meres(); }).observe(document.body);
+  addEventListener('load', function () { meres(); frissit(); });
+
+  /* a képernyőn kívül futó végtelen animációk (gyertya pislákolás, logó csillogás) álljanak meg */
+  if ('IntersectionObserver' in window) {
+    var allj = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('nem-lat', !e.isIntersecting); }); });
+    K.$$('.hero, .labresz').forEach(function (el) { allj.observe(el); });
+  }
 
   /* fejléc és a hero gyertyája */
   var fej = K.$('[data-fejlec]'), hero = K.$('.hero'), heroKep = K.$('[data-hero]'), lent = null;
@@ -115,11 +130,12 @@
     gLe.innerHTML = K.esc(K.L(g[2])) + (g[3] ? ' <span>· ' + ar(g[3]) + ' Ft / 4 cl</span>' : '');
   }
   function aria(li) { li.querySelector('button').setAttribute('aria-pressed', String(li.classList.contains('is-be') && !li.classList.contains('is-ki'))); }
+  function szin() { gSec.style.setProperty('--aktiv', gSec.classList.contains('is-sotet') ? '#0d0b0a' : GIN[Math.max(aktiv, 0)][1]); }
   function setAktiv(i) {
     if (i === aktiv) return;
     aktiv = i;
     gins.forEach(function (li, j) { var be = j <= i; if (be !== li.classList.contains('is-be')) { li.classList.toggle('is-be', be); aria(li); } });
-    gSec.style.setProperty('--aktiv', GIN[i][1]);
+    szin();
     gSzam.textContent = i + 1;
     gNev.classList.add('is-csere'); clearTimeout(csereT);
     csereT = setTimeout(function () { gNev.textContent = GIN[i][0]; ginLe(); gNev.classList.remove('is-csere'); }, K.reduced ? 0 : 260);
@@ -130,6 +146,9 @@
       if (!li.classList.contains('is-be')) { li.classList.add('is-be'); li.classList.remove('is-ki'); }
       else li.classList.toggle('is-ki');
       aria(li);
+      /* rejtett apróság: ha mind a hetet lekapcsolják, sötét lesz a teremben */
+      gSec.classList.toggle('is-sotet', gins.every(function (g) { return g.classList.contains('is-be') && g.classList.contains('is-ki'); }));
+      szin();
     });
   });
   if (!erinto) {
@@ -140,15 +159,18 @@
       setAktiv(Math.round(f));
     });
   } else {
+    var kozep = [], gw = 1;
+    var gm = function () { kozep = gins.map(function (li) { return li.offsetLeft + li.offsetWidth / 2; }); gw = gins[0].offsetWidth || 1; };
     var gk = function () {
       var c = gSor.scrollLeft + gSor.clientWidth / 2, best = 0, bd = 1e9;
-      gins.forEach(function (li, j) {
-        var d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - c), w = li.offsetWidth || 1;
-        li.style.setProperty('--s', (1 - 0.4 * Math.min(1, d / w)).toFixed(3));
+      kozep.forEach(function (x, j) {
+        var d = Math.abs(x - c);
+        gins[j].style.setProperty('--s', (1 - 0.4 * Math.min(1, d / gw)).toFixed(3));
         if (d < bd) { bd = d; best = j; }
       });
       setAktiv(best);
     };
+    gm(); addEventListener('resize', function () { gm(); gk(); });
     gSor.addEventListener('scroll', function () { requestAnimationFrame(gk); }, { passive: true });
     gk();
   }
@@ -221,6 +243,8 @@
       h = h ? ['Nyitásig még ' + h[0], 'Noch ' + h[1] + ' bis zur Öffnung', 'Opening in ' + h[2]] : ['', '', ''];
     } else { t = ['', '', '']; h = ['', '', '']; }
     dMa.textContent = K.L(t); dHatra.textContent = K.L(h);
+    /* az ajtó fölötti lámpák csak nyitvatartás alatt égnek */
+    var aj = K.$('.nyitva__ajto'); if (aj) aj.classList.toggle('is-zarva', !s.open);
   }
   K.onLang(maEste); maEste(); setInterval(maEste, 30000);
 
