@@ -83,7 +83,7 @@
     var szIo = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var id = e.target.id; fSzak = id === 'top' ? 'hero' : id;
+        var id = e.target.id; fSzak = id === 'top' ? 'hero' : id; holId = id; holIr(id);
         if (id === 'ginek') fenySzin(GIN[Math.max(aktiv, 0)][1]);
         else if (id === 'pince') fenySzin(PSZIN[Math.max(pAkt, 0)]);
         else fenySzin(SZAK[id] || '#d6b062');
@@ -104,13 +104,42 @@
     addEventListener('pointermove', function (e) { tfx = e.clientX; tfy = e.clientY; if (!ff) ff = requestAnimationFrame(falLep); }, { passive: true });
   }
 
-  /* ---- gombok, linkek: belső fény a kurzor helyén ---- */
-  K.$$('.fejlec a:not(.fejlec__logo), .fejlec button, main a, main button:not(.gin__palack), .labresz a').forEach(function (b) {
-    b.classList.add('fenyes');
-    if (K.canHover) b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect(); b.style.setProperty('--bx', (e.clientX - r.left + 14) + 'px'); b.style.setProperty('--by', (e.clientY - r.top + 8) + 'px');
+  /* ---- sárgaréz táblák: a fény a kurzor helyén csúszik végig a fémen ---- */
+  if (K.canHover) K.$$('.rez').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect(); b.style.setProperty('--bx', (e.clientX - r.left) + 'px'); b.style.setProperty('--by', (e.clientY - r.top) + 'px');
     });
   });
+
+  /* ---- fejléc közepe: melyik részen jársz (a menü feliratából, így a nyelvvel együtt vált) ---- */
+  var hol = K.$('[data-hol]'), holId = '';
+  function holIr(id) {
+    var a = id && id !== 'top' ? K.$('.menu a[href="#' + id + '"] span') : null, t = a ? a.textContent : '';
+    if (!hol || hol.textContent === t) return;
+    hol.textContent = t; hol.classList.toggle('is-uj', false); void hol.offsetWidth; hol.classList.add('is-uj');
+  }
+  K.onLang(function () { if (hol) hol.textContent = ''; holIr(holId); });
+
+  /* ---- menü: a kijelölt sorhoz tartozó fotó áll be jobbra ---- */
+  var mKep = K.$('[data-menu-kep]'), mLinkek = K.$$('.menu__lista a'), mSrc = '';
+  function mMutat(a) {
+    if (!mKep || !a) return; mLinkek.forEach(function (x) { x.classList.toggle('is-ki', x === a); });
+    var src = a.getAttribute('data-kep'); if (src === mSrc) return; mSrc = src;
+    mKep.classList.toggle('is-be', false);
+    var i = new Image(); i.onload = function () { if (mSrc !== src) return; mKep.src = src; requestAnimationFrame(function () { mKep.classList.add('is-be'); }); }; i.src = src;
+  }
+  mLinkek.forEach(function (a) { a.addEventListener('pointerenter', function () { mMutat(a); }); a.addEventListener('focus', function () { mMutat(a); }); });
+  var mGomb = K.$('[data-menu-gomb]');
+  if (mGomb) mGomb.addEventListener('click', function () {
+    if (mGomb.getAttribute('aria-expanded') !== 'true') return;
+    var a = K.$('.menu a[href="#' + holId + '"]') || mLinkek[0]; mSrc = ''; mMutat(a);
+  });
+
+  /* ---- jobb tábla: a mai nap sora világít, ahogy az ajtón ---- */
+  function maiSor() {
+    var d = K.bud().d; K.$$('[data-tabla] [data-nap]').forEach(function (p) { p.classList.toggle('is-ma', p.getAttribute('data-nap').split(' ').indexOf(String(d)) > -1); });
+  }
+  maiSor(); setInterval(maiSor, 300000);
 
   /* ---- címek: szavanként gyulladnak ki ---- */
   function szavak(el) {
@@ -153,7 +182,7 @@
   if (!erinto && !K.reduced) {
     var cx = 57, cy = 44, tx = 57, ty = 44, fo = 0;
     hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
+      var r = heroKep.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
       if (!fo) fo = requestAnimationFrame(kovet);
     });
     function kovet() {

@@ -1,6 +1,7 @@
 /* Német és angol szövegek; a magyar a HTML-ben van (data-i18n). */
 window.SZOVEG = {
   de: {
+    bezar: 'Schließen', hpCim: 'Öffnungszeiten', hp1: 'Dienstag–Donnerstag', hp2: 'Freitag–Samstag', hp3: 'Montag und Sonntag', zarva: 'geschlossen',
     _vissza: 'Die Flaschen leuchten noch',
     skip: 'Zum Inhalt springen', logoAria: "Shelby's Gin Bar, zurück nach oben", menu: 'Menü', menuAria: 'Hauptmenü',
     n0: 'Gins', ginekH: 'Fünfzig Sorten Gin', ginekP: 'In den Flaschen auf der Theke brennen Lichterketten. Per Klick schalten Sie sie aus.',
@@ -32,6 +33,7 @@ window.SZOVEG = {
     ft18: 'Alkohol nur ab 18 Jahren.'
   },
   en: {
+    bezar: 'Close', hpCim: 'Opening hours', hp1: 'Tuesday–Thursday', hp2: 'Friday–Saturday', hp3: 'Monday and Sunday', zarva: 'closed',
     _vissza: 'The bottles are still lit',
     skip: 'Skip to content', logoAria: "Shelby's Gin Bar, back to top", menu: 'Menu', menuAria: 'Main menu',
     n0: 'Gins', ginekH: 'Fifty kinds of gin', ginekP: 'The bottles on the bar have fairy lights inside. Click to switch them off.',

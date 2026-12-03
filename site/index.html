@@ -33,9 +33,9 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 <link rel="preload" href="fonts/brygada-1918-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero-1400.webp" imagesrcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" imagesizes="(min-aspect-ratio: 16/9) 100vw, 178vh" media="(orientation: landscape)">
-<link rel="preload" as="image" href="img/herom-900.webp" imagesrcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" imagesizes="80vh" media="(orientation: portrait)">
+<link rel="preload" as="image" href="img/herom-900.webp" imagesrcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" imagesizes="62vh" media="(orientation: portrait)">
 <link rel="stylesheet" href="css/kit.css?v=9">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 <div class="nyito" id="nyito" aria-hidden="true"><canvas class="nyito__logo" width="1120" height="566"></canvas></div>
@@ -46,30 +46,47 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 
 <header class="fejlec" data-fejlec>
   <a class="fejlec__logo" href="#top" aria-label="Shelby's Gin Bar, vissza az oldal tetejére" data-i18n-attr="aria-label:logoAria"><img src="img/logo-word.svg" width="3387" height="1710" alt=""></a>
-  <button class="fejlec__gomb" type="button" data-menu-gomb aria-expanded="false" aria-controls="menu"><span data-i18n="menu">Menü</span></button>
-  <nav class="fejlec__nav" id="menu" data-menu aria-label="Fő menü" data-i18n-attr="aria-label:menuAria">
-    <a href="#ginek" data-i18n="n0">Ginek</a>
-    <a href="#pince" data-i18n="n1">A pince</a>
-    <a href="#itallap" data-i18n="n2">Itallap</a>
-    <a href="#nyitva" data-i18n="n3">Nyitvatartás</a>
-    <a class="fejlec__tel" href="tel:+36709053604">+36 70 905 3604</a>
-  </nav>
+  <span class="fejlec__hol" aria-hidden="true"><span data-hol></span></span>
   <div class="nyelv" role="group" aria-label="Nyelv / Sprache / Language">
     <button type="button" data-lang="hu" lang="hu" aria-pressed="true">HU</button>
     <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
     <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
   </div>
+  <a class="rez fejlec__asztal" href="tel:+36709053604"><span class="rez__t"><span class="rez__b" data-i18n="foglal">Asztalfoglalás</span></span></a>
+  <button class="rez rez--kont fejlec__gomb" type="button" data-menu-gomb aria-expanded="false" aria-controls="menu"><span class="rez__t"><span class="rez__b"><span class="fejlec__nyit" data-i18n="menu">Menü</span><span class="fejlec__zar" data-i18n="bezar">Bezár</span></span></span></button>
+  <nav class="menu" id="menu" data-menu aria-label="Fő menü" data-i18n-attr="aria-label:menuAria">
+    <div class="menu__lista">
+      <a href="#ginek" data-kep="img/i-polc-900.webp" style="--i:0"><span data-i18n="n0">Ginek</span></a>
+      <a href="#pince" data-kep="img/p-lepcso-1400.webp" style="--i:1"><span data-i18n="n1">A pince</span></a>
+      <a href="#itallap" data-kep="img/i-lila-900.webp" style="--i:2"><span data-i18n="n2">Itallap</span></a>
+      <a href="#velemenyek" data-kep="img/i-koktel-900.webp" style="--i:3"><span data-i18n="velH">Vélemények</span></a>
+      <a href="#nyitva" data-kep="img/ajto-800.webp" style="--i:4"><span data-i18n="n3">Nyitvatartás</span></a>
+    </div>
+    <figure class="menu__kep" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="900" height="1125" data-menu-kep></figure>
+    <div class="menu__also">
+      <p>9400 Sopron, Várkerület 22.</p>
+      <p><a class="lit" href="tel:+36709053604">+36 70 905 3604</a></p>
+      <p><a class="lit" href="https://www.instagram.com/shelbysginbar/" rel="noopener">Instagram</a></p>
+    </div>
+  </nav>
 </header>
 
 <main id="tartalom">
   <section class="hero" id="top" aria-labelledby="h1">
+    <div class="tabla tabla--bal" aria-hidden="true"><img src="img/logo-word.svg" width="3387" height="1710" alt=""></div>
+    <div class="tabla tabla--jobb" data-tabla>
+      <p class="tabla__cim" data-i18n="hpCim">Nyitvatartás</p>
+      <p data-nap="2 3 4"><span data-i18n="hp1">Kedd–csütörtök</span><b>18:00–24:00</b></p>
+      <p data-nap="5 6"><span data-i18n="hp2">Péntek–szombat</span><b>18:00–02:00</b></p>
+      <p data-nap="0 1"><span data-i18n="hp3">Hétfő és vasárnap</span><b data-i18n="zarva">zárva</b></p>
+    </div>
     <div class="hero__kep" data-hero>
       <picture>
-        <source media="(orientation: portrait)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" sizes="80vh" width="1400" height="1750">
+        <source media="(orientation: portrait)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" sizes="62vh" width="1400" height="1750">
         <img class="hero__alap" src="img/hero-1400.webp" srcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" fetchpriority="high" alt="A pult este: elöl a Shelby’s Gin Bar itallapja, egy Oude Genever palack és két metszett kristálypohár, mögöttük vörösen világító polcok" data-i18n-attr="alt:altHero">
       </picture>
       <picture class="hero__vilag" aria-hidden="true">
-        <source media="(orientation: portrait)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" sizes="80vh" width="1400" height="1750">
+        <source media="(orientation: portrait)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" sizes="62vh" width="1400" height="1750">
         <img src="img/hero-1400.webp" srcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" alt="">
       </picture>
       <picture class="hero__fenyek" aria-hidden="true">
@@ -79,7 +96,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
     </div>
     <div class="hero__also">
       <h1 class="hero__cim" id="h1" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h1>
-      <p class="hero__sor"><span class="most" data-most></span><a href="tel:+36709053604"><span data-i18n="foglal">Asztalfoglalás</span> +36 70 905 3604</a></p>
+      <p class="hero__sor"><span class="most" data-most></span><a class="rez" href="tel:+36709053604"><span class="rez__t"><span class="rez__b"><span data-i18n="foglal">Asztalfoglalás</span> <small>+36 70 905 3604</small></span></span></a></p>
     </div>
   </section>
 
@@ -191,7 +208,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
     </div>
     <div class="velemeny__ir">
       <p data-i18n="irP">Járt már nálunk? Írja meg, milyen volt.</p>
-      <a class="velemeny__gomb" href="https://search.google.com/local/writereview?placeid=ChIJD13xaHc9bEcRM-7nS6UxZY8" target="_blank" rel="noopener" data-i18n="irGomb">Értékelés a Google-on</a>
+      <a class="rez velemeny__gomb" href="https://search.google.com/local/writereview?placeid=ChIJD13xaHc9bEcRM-7nS6UxZY8" target="_blank" rel="noopener"><span class="rez__t"><span class="rez__b" data-i18n="irGomb">Értékelés a Google-on</span></span></a>
     </div>
   </section>
 
@@ -210,10 +227,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/shelbysginbar/" rel="noopener">@shelbysginbar</a></dd></div>
         </dl>
         <p class="nyitva__megj" data-i18n="ajtoP">Az ajtó a Várkerületről nyílik, a bár a lépcső alján van. A hétvégi ajánlatokat, például a Black Gin Weekendet, az Instagramon írjuk ki.</p>
-        <p><a class="utvonal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shelby%27s%20Gin%20Bar%2C%209400%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022." rel="noopener" data-utvonal data-i18n="utvonal">Útvonaltervezés</a></p>
+        <p><a class="rez utvonal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shelby%27s%20Gin%20Bar%2C%209400%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022." rel="noopener" data-utvonal><span class="rez__t"><span class="rez__b" data-i18n="utvonal">Útvonaltervezés</span></span></a></p>
         <div class="terkep" data-terkep="https://www.google.com/maps?q=Shelby%27s%20Gin%20Bar%2C%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022&amp;output=embed">
           <p><span data-i18n="terkepP">A térkép a Google szolgáltatása, és csak kattintásra töltődik be.</span><br>
-          <button type="button" data-cim="Térkép" data-i18n="terkepGo">Térkép betöltése</button></p>
+          <button class="rez rez--kont" type="button" data-cim="Térkép"><span class="rez__t"><span class="rez__b" data-i18n="terkepGo">Térkép betöltése</span></span></button></p>
         </div>
       </div>
     </div>
@@ -228,11 +245,11 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </footer>
 
 <script src="js/oldal.js"></script>
-<script src="js/szovegek.js?v=11"></script>
+<script src="js/szovegek.js?v=12"></script>
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/kit.js?v=11" defer></script>
-<script src="js/main.js?v=11" defer></script>
+<script src="js/kit.js?v=12" defer></script>
+<script src="js/main.js?v=12" defer></script>
 </body>
 </html>
