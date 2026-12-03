@@ -1,4 +1,4 @@
-/* Shelby's Gin Bar v12: itallap az adatokból, élő nyitvatartási mondat, görgetésre kigyulladó palackok, egyszer előjövő fotók, lapozó vélemények. */
+/* Shelby's Gin Bar v14: itallap az adatokból, élő nyitvatartási mondat, görgetésre kigyulladó palackok, egyszer előjövő fotók, lapozó vélemények. */
 (function () {
   'use strict';
   var K = window.KIT;
@@ -214,17 +214,101 @@
     document.documentElement.addEventListener('pointerleave', function () { kar.classList.remove('is-on'); });
   }
 
+  /* füst (js/fust.js): csak ha van rendes videokártya, nincs adatspórolás és nem kérték a mozgás csökkentését */
+  var fustOk = !!window.Fust && !K.reduced && !(navigator.connection && navigator.connection.saveData) && !(navigator.deviceMemory && navigator.deviceMemory <= 2);
+
+  /* nyitókép: lassan gomolygó füst a logó mögött, mint egy szivarfüstös pincében; az egér belekavar */
+  var hero = K.$('.hero'), heroCv = K.$('.hero__fust'), hFust = null;
+  if (fustOk && hero && heroCv) {
+    var forras = [[.14, .92, 0], [.36, .96, 1.4], [.58, .93, 2.9], [.84, .95, 4.3]];
+    hFust = window.Fust(heroCv, {
+      sim: erinto ? 80 : 128, dye: erinto ? 320 : 512, iters: erinto ? 10 : 16, scale: erinto ? .5 : .6,
+      buoy: .5, weight: .02, wind: .07, curl: 26, velDiss: .35, smokeDiss: .26, heatDiss: .5, dens: 1.6, opacity: .78, fadeTop: .12,
+      cool: [.52, .54, .58], warm: [.74, .66, .58], warm0: 6,
+      emit: function (t, dt, add) {
+        forras.forEach(function (f) {
+          var e = .5 + .5 * Math.sin(t * .37 + f[2]);
+          if (e < .2) return;
+          add(f[0] + Math.sin(t * .23 + f[2]) * .05, f[1], .016, Math.sin(t * .7 + f[2]) * .08, -.14, e * 4 * dt, e * 4 * dt);
+        });
+      }
+    });
+    if (!hFust) heroCv.hidden = true;
+    else {
+      new IntersectionObserver(function (es) { es[0].isIntersecting ? hFust.start() : hFust.stop(); }, { rootMargin: '20%' }).observe(hero);
+      addEventListener('resize', function () { hFust.resize(); });
+      var hEl = null;
+      if (!erinto) hero.addEventListener('pointermove', function (e) {
+        var r = heroCv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        if (hEl) hFust.stir(x, y, (x - hEl[0]) * r.width / r.height * 18, (y - hEl[1]) * 18, .05);
+        hEl = [x, y];
+      });
+    }
+  }
+
+  /* gombok: a szó betűire bontva (egymás után melegszenek fel); rámutatásra füst száll fel a szóból, nyomásra kifújja */
+  function bont(g) {
+    var el = g.querySelector('[data-i18n]') || g, szo = el.textContent;
+    if (el.querySelector('.b')) return;
+    g.setAttribute('aria-label', szo.trim());
+    el.innerHTML = szo.split('').map(function (c, i) { return '<span class="b" aria-hidden="true" style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : K.esc(c)) + '</span>'; }).join('');
+  }
+  var gombok = K.$$('.gomb');
+  gombok.forEach(bont); K.onLang(function () { gombok.forEach(bont); });
+
+  var gCv = null, gFust = null, gUtolso = 0, gFut = false, gEmit = [];
+  function gIndit() {
+    if (gFust === false) return false;
+    if (!gFust) {
+      gCv = document.createElement('canvas'); gCv.className = 'gomb-fust'; gCv.setAttribute('aria-hidden', 'true'); document.body.appendChild(gCv);
+      gFust = window.Fust(gCv, {
+        sim: erinto ? 72 : 112, dye: erinto ? 300 : 440, iters: erinto ? 10 : 14, scale: erinto ? .5 : .55,
+        buoy: .35, weight: .01, wind: .02, curl: 30, velDiss: .5, smokeDiss: .5, heatDiss: 1.1, dens: 2, opacity: .85, fadeTop: .02,
+        cool: [.82, .82, .84], warm: [.92, .86, .8],
+        emit: function (t, dt, add) {
+          for (var i = gEmit.length - 1; i >= 0; i--) {
+            var m = gEmit[i], r = m.g.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+            if (m.fuj) {
+              /* kifújás: egy erős, szétterülő fújás a szó közepéből */
+              for (var k = 0; k < 4; k++) add((r.left + r.width * (.2 + .2 * k)) / W, (r.top + r.height * .4) / H, .03, (k - 1.5) * .1, -.1 - Math.random() * .06, .7, .6);
+              gEmit.splice(i, 1); continue;
+            }
+            if (!m.g.matches(':hover')) { gEmit.splice(i, 1); continue; }
+            /* rámutatás: vékony füstszál száll fel a szó végéről, mint egy cigaretta parazsáról */
+            add((r.right - r.height * .15) / W, (r.top + r.height * .2) / H, .0045, Math.sin(t * 3.1) * .015, -.1, 6 * dt, 5 * dt);
+          }
+          if (gEmit.length) gUtolso = t;
+        }
+      });
+      if (!gFust) { gFust = false; gCv.remove(); return false; }
+      addEventListener('resize', function () { gFust.resize(); });
+    }
+    if (!gFut) { gFust.start(); gFut = true; gFigyel(); }
+    return true;
+  }
+  /* a szimuláció csak addig fut, amíg látszik füst: az utolsó kibocsátás után 7 mp-cel leáll */
+  function gFigyel() {
+    var kezd = performance.now(), ut = gUtolso;
+    var chk = function () {
+      if (!gFut) return;
+      if (gEmit.length) { kezd = performance.now(); }
+      if (performance.now() - kezd > 7000) { gFust.stop(); gFut = false; return; }
+      setTimeout(chk, 500);
+    };
+    setTimeout(chk, 500);
+  }
+  if (fustOk) gombok.forEach(function (g) {
+    if (!erinto) g.addEventListener('pointerenter', function () { if (gIndit()) gEmit.push({ g: g }); });
+    g.addEventListener('pointerdown', function () {
+      g.classList.add('is-fuj'); setTimeout(function () { g.classList.remove('is-fuj'); }, 260);
+      if (gIndit()) gEmit.push({ g: g, fuj: true });
+    });
+  });
+  else gombok.forEach(function (g) {
+    g.addEventListener('pointerdown', function () { g.classList.add('is-fuj'); setTimeout(function () { g.classList.remove('is-fuj'); }, 260); });
+  });
+
   K.startSmooth();
   K.html.classList.add('intro-done'); window.__kitReady = true;
 })();
 
-/* téglagomb: érintésre is látszódjon a besüppedés */
-(function () {
-  document.querySelectorAll('.gomb--tegla').forEach(function (g) {
-    var t;
-    g.addEventListener('pointerdown', function () { clearTimeout(t); g.classList.add('is-nyomva'); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) {
-      g.addEventListener(e, function () { clearTimeout(t); t = setTimeout(function () { g.classList.remove('is-nyomva'); }, 140); });
-    });
-  });
-})();

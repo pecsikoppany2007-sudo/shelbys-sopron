@@ -32,9 +32,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </script>
 <link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/nyito-700.webp" imagesrcset="img/nyito-700.webp 700w, img/nyito-1060.webp 1060w" imagesizes="(min-width: 901px) 40vw, 92vw">
+<link rel="preload" as="image" href="img/p-lepcso-1400.webp" imagesrcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w" imagesizes="100vw">
+<link rel="preload" href="fonts/old-standard-tt-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/kit.css?v=9">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
 <div class="fal" aria-hidden="true"><div class="fal__kep"></div><div class="fal__szin"></div><div class="fal__lang"></div><div class="fal__sotet"></div></div>
@@ -62,13 +63,18 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 
 <main id="tartalom">
   <section class="hero" id="top" aria-labelledby="h1">
-    <div class="hero__szoveg">
-      <h1 id="h1" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h1>
-      <p class="hero__le" data-i18n="bevP">Ötven féle gin és koktélok egy boltíves pincében. Az ajtó a Várkerületről nyílik, a bár a lépcső alján van.</p>
+    <div class="hero__kep"><img src="img/p-lepcso-1400.webp" srcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high"></div>
+    <canvas class="hero__fust" aria-hidden="true"></canvas>
+    <h1 id="h1" class="hero__cim"><img src="img/logo-word.svg?v=13" width="3387" height="1710" alt="Shelby's Gin Bar"><span class="sr" data-i18n="h1Sr">, gin bár Sopronban, a Várkerület 22. pincéjében</span></h1>
+  </section>
+
+  <section class="bevezet" aria-labelledby="bevH">
+    <h2 id="bevH" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h2>
+    <div class="bevezet__jobb">
+      <p data-i18n="bevP">Ötven féle gin és koktélok egy boltíves pincében. Az ajtó a Várkerületről nyílik, a bár a lépcső alján van.</p>
       <p class="elo" data-elo></p>
-      <p class="gombsor"><a class="gomb gomb--tegla" href="tel:+36709053604"><span data-i18n="foglal">Asztalfoglalás</span></a><a class="link" href="tel:+36709053604">+36 70 905 3604</a></p>
+      <p class="gombsor"><a class="gomb" href="tel:+36709053604" data-i18n="foglal">Asztalfoglalás</a><a class="link" href="tel:+36709053604">+36 70 905 3604</a></p>
     </div>
-    <figure class="hero__kep"><img src="img/nyito-700.webp" srcset="img/nyito-700.webp 700w, img/nyito-1060.webp 1060w" sizes="(min-width: 901px) 40vw, 92vw" width="1060" height="1185" alt="Egy palack Harahorn gin két metszett kristálypohár között a sötét pulton" data-i18n-attr="alt:altHero"></figure>
   </section>
 
   <section class="ginek" id="ginek" aria-labelledby="ginekH" data-ginek>
@@ -129,7 +135,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
         <button type="button" aria-pressed="false">Zsolt Zolnay</button>
         <button type="button" aria-pressed="false">Kinga Wentzel</button>
       </div>
-      <p class="velemeny__also"><span data-i18n="velP">5,0 a Google-on, több mint kétszáz értékelés alapján.</span> <a class="link" href="https://search.google.com/local/writereview?placeid=ChIJD13xaHc9bEcRM-7nS6UxZY8" target="_blank" rel="noopener" data-i18n="irGomb">Írjon véleményt</a></p>
+      <p class="velemeny__also"><span data-i18n="velP">5,0 a Google-on, több mint kétszáz értékelés alapján.</span> <a class="gomb gomb--kicsi" href="https://search.google.com/local/writereview?placeid=ChIJD13xaHc9bEcRM-7nS6UxZY8" target="_blank" rel="noopener" data-i18n="irGomb">Írjon véleményt</a></p>
     </div>
   </section>
 
@@ -146,10 +152,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
         <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/shelbysginbar/" rel="noopener">@shelbysginbar</a></dd></div>
       </dl>
       <p class="nyitva__megj" data-i18n="ajtoP">Az ajtó a Várkerületről nyílik, a bár a lépcső alján van. A hétvégi ajánlatokat, például a Black Gin Weekendet, az Instagramon írjuk ki.</p>
-      <p class="gombsor"><a class="gomb gomb--tegla" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shelby%27s%20Gin%20Bar%2C%209400%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022." rel="noopener" data-i18n="utvonal">Útvonaltervezés</a></p>
+      <p class="gombsor"><a class="gomb" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shelby%27s%20Gin%20Bar%2C%209400%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022." rel="noopener" data-i18n="utvonal">Útvonaltervezés</a></p>
       <div class="terkep" data-terkep="https://www.google.com/maps?q=Shelby%27s%20Gin%20Bar%2C%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022&amp;output=embed">
         <p><span data-i18n="terkepP">A térkép a Google szolgáltatása, és csak kattintásra töltődik be.</span><br>
-        <button class="link" type="button" data-cim="Térkép" data-i18n="terkepGo">Térkép betöltése</button></p>
+        <button class="gomb gomb--kicsi" type="button" data-cim="Térkép" data-i18n="terkepGo">Térkép betöltése</button></p>
       </div>
     </div>
   </section>
@@ -163,9 +169,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </footer>
 
 <script src="js/oldal.js"></script>
-<script src="js/szovegek.js?v=15"></script>
+<script src="js/szovegek.js?v=16"></script>
 <script src="js/vendor/lenis.min.js" defer></script>
+<script src="js/fust.js?v=16" defer></script>
 <script src="js/kit.js?v=13" defer></script>
-<script src="js/main.js?v=15" defer></script>
+<script src="js/main.js?v=16" defer></script>
 </body>
 </html>

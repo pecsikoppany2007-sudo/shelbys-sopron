@@ -1,6 +1,8 @@
 /* Shelby's Gin Bar, v12: nyugodt, fotó- és betűközpontú kinézet. Egy szín a logónak, egy körvonalas gombstílus, ragyogás és színátmenet nélkül. */
 @font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/libre-caslon-display-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/libre-caslon-display-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Old Standard TT';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/old-standard-tt-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Old Standard TT';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/old-standard-tt-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/libre-franklin-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/libre-franklin-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Libre Franklin';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/libre-franklin-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -8,7 +10,7 @@
 
 :root{
   --hatter:#100e0c;--szoveg:#ece4d6;--halvany:#b5aa9a;--vonal:rgba(236,228,214,.14);--rez:#c6a875;--kiemelo:var(--rez);
-  --betu-cim:'Libre Caslon Display',Georgia,'Times New Roman',serif;--betu-szoveg:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --betu-cim:'Libre Caslon Display',Georgia,'Times New Roman',serif;--betu-regi:'Old Standard TT',Georgia,serif;--parazs:#e3a45c;--betu-szoveg:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
   --fejlec:76px;--szel:clamp(20px,5vw,80px);--koz:clamp(16px,2.2vw,32px);--resz:clamp(104px,13vw,200px)
 }
 @property --feny{syntax:'<color>';inherits:true;initial-value:#ffb35c}
@@ -42,23 +44,15 @@ h2{font-size:clamp(2.4rem,4.6vw,4.25rem);line-height:1.05;letter-spacing:-.005em
 p{margin:0 0 1em;max-width:34em}
 .halk,.pince p,.ginek__fej p,.itallap__bal p,.nyitva__megj{color:var(--halvany)}
 
-/* gomb: egy fajta, vékony keret, rámutatásra kitöltődik */
-.gomb{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:1px solid rgba(236,228,214,.5);color:var(--szoveg);background:transparent;
-  font:500 .9375rem/1.2 var(--betu-szoveg);letter-spacing:.01em;text-decoration:none;transition:background-color .25s var(--ease-out),color .25s var(--ease-out),border-color .25s var(--ease-out)}
-.gomb:hover{background:var(--szoveg);border-color:var(--szoveg);color:var(--hatter)}
-/* téglagomb: valódi téglafotó, belevésett felirat, megnyomva besüpped a falba */
-.gomb--tegla{position:relative;min-height:58px;padding:0 34px;border:0;border-radius:3px 4px 3px 5px;color:#efe2cc;
-  background:#8a3f26 url(../img/tegla-gomb.webp) center/cover no-repeat;
-  font:400 1.1875rem/1 var(--betu-cim);letter-spacing:.015em;text-shadow:0 -1px 1px rgba(20,6,0,.75),0 1px 0 rgba(255,214,176,.22);
-  box-shadow:inset 1px 1px 0 rgba(255,214,176,.3),inset -1px -2px 3px rgba(0,0,0,.4),inset 0 -5px 12px rgba(0,0,0,.3),0 6px 0 #4a2014,0 7px 0 rgba(0,0,0,.5),0 14px 22px rgba(0,0,0,.55);
-  transform:translateY(0);transition:transform .32s cubic-bezier(.3,1.6,.5,1),box-shadow .32s cubic-bezier(.3,1.6,.5,1),filter .3s var(--ease-out)}
-.gomb--tegla::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(170deg,rgba(255,200,150,.14),rgba(0,0,0,0) 45%,rgba(0,0,0,.22));mix-blend-mode:soft-light}
-.gomb--tegla:hover{background:#8a3f26 url(../img/tegla-gomb.webp) center/cover no-repeat;color:#f6ead6;filter:brightness(1.1) saturate(1.05)}
-.gomb--tegla:active,.gomb--tegla.is-nyomva{transform:translateY(5px);filter:brightness(.82);transition-duration:.07s;
-  box-shadow:inset 0 1px 0 rgba(255,214,176,.14),inset 0 2px 6px rgba(0,0,0,.5),0 1px 0 #4a2014,0 2px 0 rgba(0,0,0,.5),0 3px 6px rgba(0,0,0,.6)}
-.gomb--tegla:focus-visible{outline:1px solid var(--szoveg);outline-offset:8px}
-@media (prefers-reduced-motion:reduce){.gomb--tegla{transition:none}}
+/* gomb: keret nélkül, csak a szó, régies dőlt betűvel. Rámutatásra a betűk egymás után felmelegszenek és
+   megemelkednek, a szóból füst száll fel; megnyomva a szó összehúzódik, és kifújja a füstöt (main.js) */
+.gomb{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:4px 0;border:0;background:none;color:var(--szoveg);
+  font:400 clamp(1.5rem,1.9vw,1.8rem)/1.1 var(--betu-regi);letter-spacing:.004em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.gomb .b{display:inline-block;transition:color .5s var(--ease-out) calc(var(--i) * 26ms),transform .55s var(--ease-out) calc(var(--i) * 26ms)}
+.gomb:hover .b{color:var(--parazs);transform:translateY(-2px)}
+.gomb:active .b,.gomb.is-fuj .b{color:#b8773f;transform:translateY(1px) scale(.95);transition-duration:.09s;transition-delay:0s}
+.gomb:focus-visible{outline:1px solid var(--szoveg);outline-offset:6px}
+.gomb--kicsi{font-size:clamp(1.25rem,1.5vw,1.4rem)}
 .link{display:inline-block;padding:10px 0;color:var(--szoveg);background:none;border:0;font:inherit;cursor:pointer;
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:rgba(236,228,214,.4);transition:text-decoration-color .25s}
 .link:hover{text-decoration-color:var(--szoveg)}
@@ -78,21 +72,28 @@ p{margin:0 0 1em;max-width:34em}
 .nyelv{display:flex}
 .nyelv button{min-width:36px;min-height:44px;padding:0 4px;background:none;border:0;color:var(--halvany);font-size:.8125rem;letter-spacing:.04em;cursor:pointer}
 .nyelv button[aria-pressed="true"]{color:var(--szoveg);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em}
-.menu__foglal{min-height:44px;padding:0 20px}
+.menu__foglal{font-size:1.375rem}
 .menu__also{display:none}
 
-/* nyitókép: kép a pince falán, mellette a cím */
-.hero{min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--koz);align-items:center;padding:calc(var(--fejlec) + 5vh) var(--szel) 7vh}
-.hero__szoveg{grid-column:1/7;grid-row:1;position:relative;z-index:1}
-.hero h1{font-size:clamp(2.8rem,5.2vw,5.6rem)}
-.hero__le{margin-top:1.4em;color:var(--halvany);max-width:28em}
-.hero .elo{margin-top:1.6em;padding-top:1.1em;border-top:1px solid var(--vonal);max-width:28em}
-.hero__kep{grid-column:7/13;grid-row:1;justify-self:center;margin:0;width:min(100%,calc(76vh * .8945),680px)}
-.hero__kep img{width:100%;height:auto;box-shadow:0 34px 90px rgba(0,0,0,.6)}
+/* nyitókép: csak a logó, a kép fölött lassan gomolygó füsttel */
+.hero{position:relative;height:100svh;min-height:540px;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.hero__kep{position:absolute;inset:0;z-index:-2;margin:0}
+.hero__kep img{width:100%;height:100%;object-fit:cover;filter:sepia(.3) saturate(.7) contrast(1.1) brightness(.5)}
+.hero__kep::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,10,8,.75) 0,rgba(13,10,8,.15) 30%,rgba(13,10,8,.25) 62%,#0d0a08 100%)}
+.hero__fust{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.hero__cim{margin:0;width:min(74vw,820px);line-height:0}
+.hero__cim img{width:100%;height:auto}
 @media (prefers-reduced-motion:no-preference){
-  .hero__kep img{animation:hero-be 2.4s cubic-bezier(.2,.65,.2,1) both}
-  @keyframes hero-be{from{transform:scale(1.04)}to{transform:none}}
+  .hero__kep img{animation:hero-be 3.2s cubic-bezier(.2,.65,.2,1) both}
+  .hero__cim img{animation:cim-be 2.6s .3s cubic-bezier(.2,.65,.2,1) both}
+  @keyframes hero-be{from{transform:scale(1.06)}to{transform:none}}
+  @keyframes cim-be{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 }
+.bevezet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--koz);align-items:end;padding:clamp(88px,10vw,150px) var(--szel) clamp(104px,13vw,200px)}
+.bevezet h2{grid-column:1/7}
+.bevezet__jobb{grid-column:8/13}
+.bevezet__jobb>p:first-child{color:var(--halvany)}
+.bevezet .elo{margin-top:1.4em;padding-top:1.1em;border-top:1px solid var(--vonal)}
 .elo{color:var(--szoveg)}
 
 /* ginek: görgetésre egymás után kigyulladnak a palackok */
@@ -120,7 +121,7 @@ html.erinto .ginek__info{width:auto;margin-top:1.6em}
 
 /* képek: lassan előjönnek a sötétből, egyszer */
 .kep{margin:0;overflow:hidden;background:#0b0a09}
-.kep img{width:100%;height:auto}
+.kep img{width:100%;height:auto;filter:sepia(.18) saturate(.82) contrast(1.06)}
 html.mozog .kep img{opacity:0;transform:scale(1.04);transition:opacity 1.3s var(--ease-out),transform 1.9s var(--ease-out)}
 html.mozog .kep.is-lat img{opacity:1;transform:none}
 
@@ -187,7 +188,7 @@ html.mozog .kep.is-lat img{opacity:1;transform:none}
 .labresz__kicsi{font-size:.8125rem;margin-top:2.4em}
 
 @media (max-width:1100px) and (min-width:901px){
-  .hero__szoveg{grid-column:1/8}.hero__kep{grid-column:8/13}
+  .bevezet h2{grid-column:1/8}.bevezet__jobb{grid-column:8/13}
   .itallap__lista{columns:1}
 }
 @media (max-width:900px){
@@ -203,11 +204,13 @@ html.mozog .kep.is-lat img{opacity:1;transform:none}
   .menu__lista{display:block}
   .menu__lista a{display:block;padding:6px 0;font:400 clamp(2.2rem,9vw,3rem)/1.15 var(--betu-cim)}
   .nyelv{margin-left:-4px}
-  .menu__foglal{min-height:50px}
+  .menu__foglal{font-size:1.75rem}
   .menu__also{display:block;margin:auto 0 0;color:var(--halvany)}
   .pince,.itallap,.nyitva{display:block}
-  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-top:calc(var(--fejlec) + 20px)}
-  .hero__kep{order:-1;width:min(100%,calc(54vh * .8945));margin:0 auto 40px}
+  .hero{height:88svh;min-height:480px}
+  .hero__cim{width:84vw}
+  .bevezet{display:block}
+  .bevezet__jobb{margin-top:28px}
   .pince__szoveg{position:static;margin-bottom:56px}
   .pince__kepek{display:flex;flex-direction:column;gap:40px}
   .kep--2,.kep--3{width:80%}
@@ -219,3 +222,4 @@ html.mozog .kep.is-lat img{opacity:1;transform:none}
   .nyitva__ajto{order:2;margin-top:64px}
   .adat div{grid-template-columns:6.5em minmax(0,1fr)}
 }
+.gomb-fust{position:fixed;inset:0;z-index:40;width:100vw;height:100vh;pointer-events:none}
