@@ -78,7 +78,7 @@ html.erinto .hero{animation:vandor 16s ease-in-out infinite alternate}
 @keyframes csillog{0%{background-position:120% 0}38%,100%{background-position:-20% 0}}
 html.no-anim .hero__alap,html.no-anim .hero__vilag img,html.no-anim .hero__fenyek img,html.no-anim .csillogas,html.no-anim .hero{animation:none}
 html.no-anim .hero__vilag{animation:none;--r:50vmax}
-.hero__also{position:absolute;left:var(--szel);right:var(--szel);bottom:clamp(24px,5vh,52px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;animation:fel 1.4s var(--ease-out) 1.6s both}
+.hero__also{position:absolute;left:var(--szel);right:var(--szel);bottom:clamp(24px,5vh,52px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap}
 @keyframes fel{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 html.no-anim .hero__also{animation:none}
 .hero__cim{font-size:clamp(1.8rem,2.8vw,2.6rem);line-height:1.08;max-width:18ch}
@@ -86,7 +86,7 @@ html.no-anim .hero__also{animation:none}
 .hero__sor a{font-variant-numeric:tabular-nums}
 
 /* ötven féle gin: a palackok sorban kigyulladnak, a szoba felveszi a színüket */
-.ginek{position:relative;height:500vh;--aktiv:#cfe0ff;transition:--aktiv 1s var(--ease-out);background:color-mix(in srgb,var(--aktiv) 5%,var(--hatter))}
+.ginek{position:relative;height:500vh;--aktiv:#cfe0ff;transition:--aktiv 1s var(--ease-out)}
 .ginek__ragad{position:sticky;top:0;height:100vh;overflow:clip;isolation:isolate}
 .ginek__szin{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(42% 58% at 50% 62%,color-mix(in srgb,var(--aktiv) 30%,transparent),color-mix(in srgb,var(--aktiv) 8%,transparent) 55%,transparent 78%)}
 .ginek__fej{position:absolute;left:var(--szel);top:calc(var(--fejlec) + 24px);max-width:30ch;z-index:2}
@@ -119,7 +119,7 @@ html.no-anim .gin.is-be .gin__palack img{animation:none}
 .ginek__szam{position:absolute;right:var(--szel);top:calc(var(--fejlec) + 30px);margin:0;color:var(--halvany);font-variant-numeric:tabular-nums;font-size:.9375rem}
 
 /* lent a pincében: képről képre, mintha felkapcsolnák a villanyt */
-.pince{position:relative;height:500vh;background:#080605}
+.pince{position:relative;height:640vh;background:#080605}
 .pince__ragad{position:sticky;top:0;height:100vh;overflow:clip;isolation:isolate}
 .pince__kep{position:absolute;inset:0;margin:0;z-index:-2;opacity:0;transition:opacity .9s var(--ease-out)}
 .pince__kep img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.03 - var(--pp,0) * .03));filter:brightness(.12);transition:filter 1.2s var(--ease-out)}
@@ -245,3 +245,48 @@ html.erinto .ginek__sor{--slot:54vw}
 .velemeny__ir p{margin:0;color:var(--halvany)}
 .velemeny__gomb{display:inline-block;padding:14px 28px;border:1px solid color-mix(in srgb,var(--kiemelo) 70%,transparent);border-radius:999px;color:var(--kiemelo);text-decoration:none;font-size:1rem;transition:background-color .4s var(--ease-out),color .4s var(--ease-out)}
 .velemeny__gomb:hover,.velemeny__gomb:focus-visible{background:var(--kiemelo);color:var(--hatter)}
+
+/* ===== v10: a fény színe a gin színe. Egy szál fut végig: a sötét téglapincében a kurzor viszi a fényt,
+   és a fény színe szakaszonként a ginek színére vált (gombok, linkek, címek, téglafal). ===== */
+@property --feny{syntax:'<color>';inherits:true;initial-value:#ffb35c}
+html{--feny:#ffb35c;transition:--feny 1.6s var(--ease-out)}
+.fal{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fal__kep{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s var(--ease-out)}
+html.fal-be .fal__kep{background-image:url(../img/fal-1600.webp);opacity:.5}
+.fal__szin,.fal__sotet{position:absolute;left:0;top:0;border-radius:50%;will-change:transform;transform:translate3d(50vw,42vh,0)}
+.fal__szin{width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--feny) 20%,transparent),transparent)}
+.fal__sotet{width:320vmax;height:320vmax;margin:-160vmax 0 0 -160vmax;border-radius:0;background:radial-gradient(circle,rgba(16,13,11,.05) 0,rgba(16,13,11,.4) 13vmax,rgba(16,13,11,.88) 30vmax,#100d0b 46vmax)}
+html.erinto .fal__szin,html.erinto .fal__sotet{transform:translate3d(50vw,38vh,0)}
+
+/* nyitás: a Shelby's felirat úgy gyullad ki, mint a palackokban a fényfüzér, aztán a fény szétárad a pincében */
+.nyito{position:fixed;inset:0;z-index:200;background:#0b0908;display:none;place-items:center}
+html.ny-fut .nyito{display:grid}
+html.ny-fut,html.ny-fut body{overflow:hidden}
+.nyito__logo{display:block;width:min(58vw,560px);height:auto;aspect-ratio:1120/566;filter:brightness(.1)}
+.nyito__fenyes{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,247,222,0) 38%,rgba(255,247,222,.95) 50%,rgba(255,247,222,0) 62%) 120% 0/320% 100% no-repeat}
+html.ny-fut .hero,html.ny-fut .hero *{animation-play-state:paused!important}
+
+/* gombok és linkek: belülről gyulladnak ki, a fény a kurzort követi a gombon belül */
+.fenyes{position:relative;isolation:isolate;transition:color .35s var(--ease-out)}
+.fenyes::after{content:"";position:absolute;inset:-8px -14px;z-index:-1;border-radius:999px;pointer-events:none;background:radial-gradient(64px circle at var(--bx,50%) var(--by,50%),color-mix(in srgb,var(--feny) 30%,transparent),transparent 72%);opacity:0;transition:opacity .45s var(--ease-out)}
+@media (hover:hover){
+  .fenyes:hover{color:color-mix(in srgb,var(--feny) 50%,#fff6e8)}
+  .fenyes:hover::after{opacity:1;animation:bekapcs .6s linear}
+}
+.fenyes:focus-visible::after{opacity:1}
+@keyframes bekapcs{0%{opacity:0}10%{opacity:1}20%{opacity:.2}32%{opacity:.9}44%{opacity:.35}60%,100%{opacity:1}}
+.velemeny__gomb{border-color:color-mix(in srgb,var(--feny) 60%,transparent);color:color-mix(in srgb,var(--feny) 55%,#fff6e8);transition:border-color 1.6s var(--ease-out),color .35s var(--ease-out)}
+.velemeny__gomb.fenyes::after{inset:0;background:radial-gradient(110px circle at var(--bx,50%) var(--by,50%),color-mix(in srgb,var(--feny) 34%,transparent),transparent 75%)}
+.velemeny__gomb:hover,.velemeny__gomb:focus-visible{background:none;color:#fff6e8}
+.velemeny__gombok button[aria-pressed="true"]{text-decoration-color:var(--feny)}
+.nyitvatartas .is-ma th,.nyitvatartas .is-ma td,[data-nyitvatartas] .is-ma th,[data-nyitvatartas] .is-ma td{color:color-mix(in srgb,var(--feny) 70%,#fff6e8)}
+.most.is-open::before{background:var(--feny)}
+
+/* címek: szavanként gyulladnak ki, egy pillanatra a szakasz gin-színében */
+[data-gyul] .sz{display:inline-block}
+html.gy-kesz [data-gyul] .sz{filter:brightness(.17)}
+html.gy-kesz [data-gyul].is-eg .sz{animation:szoGyul 1s linear both;animation-delay:calc(var(--k) * 120ms)}
+@keyframes szoGyul{0%{filter:brightness(.17)}9%{filter:brightness(1.2)}17%{filter:brightness(.3)}29%{filter:brightness(1)}39%{filter:brightness(.5)}52%{filter:brightness(1.08)}100%{filter:none}}
+html.no-anim [data-gyul] .sz{filter:none!important;animation:none!important}
+.idezet{transition:opacity .45s var(--ease-out),transform .6s var(--ease-out)}
+.idezet.is-be{transition:opacity .9s var(--ease-out) .4s,transform 1.1s var(--ease-out) .4s}

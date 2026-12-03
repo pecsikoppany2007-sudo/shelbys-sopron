@@ -75,13 +75,63 @@
   if (K.renderHours) K.renderHours();
   most(); setInterval(most, 60000);
 
+  /* ---- a fény színe a gin színe: szakaszonként vált ---- */
+  var fSzak = 'hero';
+  function fenySzin(c) { K.html.style.setProperty('--feny', c); }
+  var SZAK = { top: '#ffb35c', pince: '#ff4f3a', itallap: '#b48cff', velemenyek: '#ff8db0', nyitva: '#e6b75e' };
+  if ('IntersectionObserver' in window) {
+    var szIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id; fSzak = id === 'top' ? 'hero' : id;
+        if (id === 'ginek') fenySzin(GIN[Math.max(aktiv, 0)][1]);
+        else if (id === 'pince') fenySzin(PSZIN[Math.max(pAkt, 0)]);
+        else fenySzin(SZAK[id] || '#d6b062');
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    setTimeout(function () { ['top', 'ginek', 'pince', 'itallap', 'velemenyek', 'nyitva'].forEach(function (id) { var el = document.getElementById(id); if (el) szIo.observe(el); }); }, 0);
+  }
+
+  /* ---- téglafal: a kurzor viszi a fényt (csak transform, nincs újrafestés) ---- */
+  var falSz = K.$('.fal__szin'), falSo = K.$('.fal__sotet');
+  if (falSz && !erinto && !K.reduced) {
+    var fx = innerWidth / 2, fy = innerHeight * .42, tfx = fx, tfy = fy, ff = 0;
+    var falLep = function () {
+      fx += (tfx - fx) * .1; fy += (tfy - fy) * .1;
+      var t = 'translate3d(' + fx.toFixed(1) + 'px,' + fy.toFixed(1) + 'px,0)'; falSz.style.transform = t; falSo.style.transform = t;
+      ff = Math.abs(tfx - fx) + Math.abs(tfy - fy) > .3 ? requestAnimationFrame(falLep) : 0;
+    };
+    addEventListener('pointermove', function (e) { tfx = e.clientX; tfy = e.clientY; if (!ff) ff = requestAnimationFrame(falLep); }, { passive: true });
+  }
+
+  /* ---- gombok, linkek: belső fény a kurzor helyén ---- */
+  K.$$('.fejlec a:not(.fejlec__logo), .fejlec button, main a, main button:not(.gin__palack), .labresz a').forEach(function (b) {
+    b.classList.add('fenyes');
+    if (K.canHover) b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect(); b.style.setProperty('--bx', (e.clientX - r.left + 14) + 'px'); b.style.setProperty('--by', (e.clientY - r.top + 8) + 'px');
+    });
+  });
+
+  /* ---- címek: szavanként gyulladnak ki ---- */
+  function szavak(el) {
+    var t = el.textContent.trim(); if (el.getAttribute('data-szoveg') === t) return; el.setAttribute('data-szoveg', t);
+    el.innerHTML = t.split(/\s+/).map(function (w, k) { return '<span class="sz" style="--k:' + k + '">' + K.esc(w) + '</span>'; }).join(' ');
+  }
+  var gyul = K.$$('[data-gyul]');
+  if (!K.reduced && 'IntersectionObserver' in window) {
+    K.html.classList.add('gy-kesz');
+    var gyIo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-eg'); gyIo.unobserve(e.target); } }); }, { threshold: .6 });
+    gyul.forEach(function (el) { szavak(el); gyIo.observe(el); });
+    K.onLang(function () { gyul.forEach(function (el) { if (!el.hasAttribute('data-ma')) szavak(el); }); });
+  }
+
   var fut = [];
   function frissit() { fut.forEach(function (f) { f(); }); }
   var raf = 0;
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; frissit(); }); }, { passive: true });
   addEventListener('resize', function () { meres(); frissit(); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { meres(); }).observe(document.body);
-  addEventListener('load', function () { meres(); frissit(); });
+  addEventListener('load', function () { meres(); frissit(); setTimeout(function () { K.html.classList.add('fal-be'); }, 300); });
 
   /* a képernyőn kívül futó végtelen animációk (gyertya pislákolás, logó csillogás) álljanak meg */
   if ('IntersectionObserver' in window) {
@@ -130,7 +180,7 @@
     gLe.innerHTML = K.esc(K.L(g[2])) + (g[3] ? ' <span>· ' + ar(g[3]) + ' Ft / 4 cl</span>' : '');
   }
   function aria(li) { li.querySelector('button').setAttribute('aria-pressed', String(li.classList.contains('is-be') && !li.classList.contains('is-ki'))); }
-  function szin() { gSec.style.setProperty('--aktiv', gSec.classList.contains('is-sotet') ? '#0d0b0a' : GIN[Math.max(aktiv, 0)][1]); }
+  function szin() { var s = gSec.classList.contains('is-sotet') ? '#0d0b0a' : GIN[Math.max(aktiv, 0)][1]; gSec.style.setProperty('--aktiv', s); if (fSzak === 'ginek') fenySzin(gSec.classList.contains('is-sotet') ? '#6b5a48' : s); }
   function setAktiv(i) {
     if (i === aktiv) return;
     aktiv = i;
@@ -176,9 +226,11 @@
   }
 
   /* pince: képről képre, mindegyiknél felkapcsol a villany */
-  var CAP = [['A pult', 'Die Theke', 'The bar'], ['A hátsó polc', 'Das Regal hinter der Theke', 'The back shelf'],
+  var CAP = [['Le a lépcsőn', 'Die Treppe hinunter', 'Down the stairs'], ['A pult', 'Die Theke', 'The bar'], ['A hátsó polc', 'Das Regal hinter der Theke', 'The back shelf'],
     ['Fülke a boltív alatt', 'Nische unter dem Gewölbe', 'A niche under the vault'], ['Gyertya és gin a fülkében', 'Kerze und Gin in der Nische', 'Candle and gin in the niche'],
-    ['A pult, a téglaboltozat alatt', 'Die Theke unter dem Ziegelgewölbe', 'The counter under the brick vault']];
+    ['A pult, a téglaboltozat alatt', 'Die Theke unter dem Ziegelgewölbe', 'The counter under the brick vault'],
+    ['A boltív végén', 'Am Ende des Gewölbes', 'At the end of the vault']];
+  var PSZIN = ['#ffae5c', '#ff4f3a', '#ff3d4a', '#ffc07a', '#ffb35c', '#ffcf8a', '#ff5a6e'];
   var pSec = K.$('[data-pince]'), pk = K.$$('.pince__kep'), pFel = K.$('[data-pfelirat]'), pAkt = -1;
   function pFelirat() { if (pAkt >= 0) pFel.textContent = K.L(CAP[pAkt]); }
   K.onLang(pFelirat);
@@ -186,7 +238,7 @@
     fut.push(function () {
       var p = halad(pSec) * pk.length, i = clamp(Math.floor(p), 0, pk.length - 1);
       pk[i].style.setProperty('--pp', clamp(p - i, 0, 1).toFixed(3));
-      if (i !== pAkt) { pAkt = i; pk.forEach(function (f, j) { f.classList.toggle('is-be', j === i); }); pFelirat(); }
+      if (i !== pAkt) { pAkt = i; pk.forEach(function (f, j) { f.classList.toggle('is-be', j === i); }); pFelirat(); if (fSzak === 'pince') fenySzin(PSZIN[i]); }
     });
   }
 
@@ -197,7 +249,7 @@
   K.$$(erinto ? '.pince__kep, .kep' : '.kep').forEach(function (k) { if (io) io.observe(k); else k.classList.add('is-lat'); });
 
   /* itallap: a bal oldali kép a kategóriához igazodik */
-  var ik = K.$$('[data-ik]'), IKAT = [0, 1, 2, 3, 3];
+  var ik = K.$$('[data-ik]'), IKAT = [0, 1, 2, 3, 4];
   function kepKat(i) { ik.forEach(function (im, j) { im.classList.toggle('is-be', j === IKAT[i]); }); }
   var katIo = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) kepKat(+e.target.getAttribute('data-kat')); });
@@ -242,7 +294,8 @@
       h = r < 1440 ? ido(r) : null;
       h = h ? ['Nyitásig még ' + h[0], 'Noch ' + h[1] + ' bis zur Öffnung', 'Opening in ' + h[2]] : ['', '', ''];
     } else { t = ['', '', '']; h = ['', '', '']; }
-    dMa.textContent = K.L(t); dHatra.textContent = K.L(h);
+    var uj = K.L(t); if (dMa.getAttribute('data-szoveg') !== uj) { dMa.textContent = uj; if (K.html.classList.contains('gy-kesz')) szavak(dMa); }
+    dHatra.textContent = K.L(h);
     /* az ajtó fölötti lámpák csak nyitvatartás alatt égnek */
     var aj = K.$('.nyitva__ajto'); if (aj) aj.classList.toggle('is-zarva', !s.open);
   }
@@ -251,6 +304,21 @@
   frissit();
   K.startSmooth();
   K.startCursor({ photo: '.kep img' });
-  K.html.classList.add('intro-done');
-  window.__kitReady = true;
+  /* ---- nyitás: munkamenetenként egyszer; kattintás, görgetés, billentyű kihagyja ---- */
+  function kesz() { K.html.classList.add('intro-done'); window.__kitReady = true; }
+  var ny = K.$('#nyito');
+  if (!ny || !K.html.classList.contains('ny-fut') || !ny.animate) { if (ny) ny.parentNode.removeChild(ny); K.html.classList.remove('ny-fut', 'intro-on'); kesz(); }
+  else {
+    try { sessionStorage.setItem('shelbys-intro', '1'); } catch (e) {}
+    var nyl = K.$('.nyito__logo', ny), anims = [];
+    anims.push(nyl.animate([{ filter: 'brightness(.1)' }, { filter: 'brightness(.1)', offset: .18 }, { filter: 'brightness(1.15)', offset: .26 }, { filter: 'brightness(.18)', offset: .32 },
+      { filter: 'brightness(.95)', offset: .42 }, { filter: 'brightness(.35)', offset: .48 }, { filter: 'brightness(1.05)', offset: .6 }, { filter: 'brightness(1)' }], { duration: 1500, fill: 'forwards' }));
+    anims.push(nyl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }], { duration: 1200, delay: 1800, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
+    var nyKi = ny.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 1900, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' });
+    anims.push(nyKi);
+    var feloldT = setTimeout(function () { K.html.classList.remove('ny-fut', 'intro-on'); }, 1950);
+    var kihagy = function () { clearTimeout(feloldT); K.html.classList.remove('ny-fut', 'intro-on'); anims.forEach(function (a) { a.finish(); }); };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, kihagy, { once: true, passive: true }); });
+    nyKi.onfinish = function () { if (ny.parentNode) ny.parentNode.removeChild(ny); kesz(); };
+  }
 })();
