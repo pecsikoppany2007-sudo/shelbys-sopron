@@ -85,29 +85,42 @@
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; frissit(); }); }, { passive: true });
 
   /* fejléc: a fotó fölött átlátszó, utána sötét alapon */
-  var fej = K.$('[data-fejlec]'), hero = K.$('.hero'), heroH = 0, lent = null;
-  function heroMer() { heroH = hero ? hero.offsetHeight : 0; }
+  var fej = K.$('[data-fejlec]'), lent = null;
+  function heroMer() {}
   fut.push(function () {
-    var l = scrollY > heroH - fej.offsetHeight - 1;
+    var l = scrollY > 40;
     if (l !== lent) { lent = l; fej.classList.toggle('is-lent', l); }
   });
 
+  /* a fal fényének színe: részenként, a gineknél a soron lévő palack színe */
+  var szak = 'top', SZAK = { top: '#ffb35c', pince: '#ff5a3c', itallap: '#b48cff', velemenyek: '#ff9a7a', nyitva: '#e6b75e' };
+  function feny(c) { K.html.style.setProperty('--feny', c); }
+  if ('IntersectionObserver' in window) {
+    var szIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; szak = e.target.id;
+        feny(szak === 'ginek' ? GIN[Math.max(aktiv, 0)][1] : SZAK[szak] || '#ffb35c');
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    setTimeout(function () { ['top', 'ginek', 'pince', 'itallap', 'velemenyek', 'nyitva'].forEach(function (id) { var el = document.getElementById(id); if (el) szIo.observe(el); }); }, 0);
+  }
+
   /* hét gin: görgetésre egymás után kigyulladnak, alattuk a soron lévő neve */
   var GIN = [
-    ['Gin Mare', ['Olíva, kakukkfű, rozmaring, bazsalikom', 'Olive, Thymian, Rosmarin, Basilikum', 'Olive, thyme, rosemary, basil'], 2800],
-    ['The Botanist', ['Islay Dry Gin, 22 növénnyel Islay szigetéről', 'Islay Dry Gin mit 22 Pflanzen von der Insel Islay', 'Islay dry gin with 22 botanicals foraged on the island'], 0],
-    ['Bobby’s', ['Holland dry gin Schiedamból', 'Niederländischer Dry Gin aus Schiedam', 'Dutch dry gin from Schiedam'], 0],
-    ['Albert Michler', ['Green Gin', 'Green Gin', 'Green Gin'], 0],
-    ['Tanqueray', ['London Dry Gin, 1830 óta', 'London Dry Gin, seit 1830', 'London dry gin, since 1830'], 0],
-    ['Opihr', ['Kardamom, koriander, gyömbér', 'Kardamom, Koriander, Ingwer', 'Cardamom, coriander, ginger'], 2600],
-    ['Whitley Neill', ['Málnás gin', 'Himbeer-Gin', 'Raspberry gin'], 0]
+    ['Gin Mare', '#cfe0ff', ['Olíva, kakukkfű, rozmaring, bazsalikom', 'Olive, Thymian, Rosmarin, Basilikum', 'Olive, thyme, rosemary, basil'], 2800],
+    ['The Botanist', '#fff0d6', ['Islay Dry Gin, 22 növénnyel Islay szigetéről', 'Islay Dry Gin mit 22 Pflanzen von der Insel Islay', 'Islay dry gin with 22 botanicals foraged on the island'], 0],
+    ['Bobby’s', '#f3ead8', ['Holland dry gin Schiedamból', 'Niederländischer Dry Gin aus Schiedam', 'Dutch dry gin from Schiedam'], 0],
+    ['Albert Michler', '#ffbf4d', ['Green Gin', 'Green Gin', 'Green Gin'], 0],
+    ['Tanqueray', '#4dff6a', ['London Dry Gin, 1830 óta', 'London Dry Gin, seit 1830', 'London dry gin, since 1830'], 0],
+    ['Opihr', '#ffb070', ['Kardamom, koriander, gyömbér', 'Kardamom, Koriander, Ingwer', 'Cardamom, coriander, ginger'], 2600],
+    ['Whitley Neill', '#ff3d5a', ['Málnás gin', 'Himbeer-Gin', 'Raspberry gin'], 0]
   ];
   var gSec = K.$('[data-ginek]'), gSor = K.$('[data-ginsor]'), gins = K.$$('.gin'), gInfo = K.$('.ginek__info'), gNev = K.$('[data-ginnev]'), gLe = K.$('[data-ginle]');
   var erinto = K.html.classList.contains('erinto'), aktiv = -1, csereT = 0;
-  function ginIr() { var g = GIN[Math.max(aktiv, 0)]; gNev.textContent = g[0]; gLe.innerHTML = K.esc(K.L(g[1])) + (g[2] ? ' <span>' + ar(g[2]) + ' Ft / 4 cl</span>' : ''); }
+  function ginIr() { var g = GIN[Math.max(aktiv, 0)]; gNev.textContent = g[0]; gLe.innerHTML = K.esc(K.L(g[2])) + (g[3] ? ' <span>' + ar(g[3]) + ' Ft / 4 cl</span>' : ''); }
   function setAktiv(i) {
     if (i === aktiv) return;
-    var elso = aktiv < 0; aktiv = i;
+    var elso = aktiv < 0; aktiv = i; if (szak === 'ginek') feny(GIN[i][1]);
     gins.forEach(function (li, j) { li.classList.toggle('is-be', erinto ? j === i : j <= i); });
     if (elso || K.reduced) { ginIr(); return; }
     gInfo.classList.add('is-csere'); clearTimeout(csereT);
@@ -158,20 +171,60 @@
   igb.forEach(function (b, j) { b.addEventListener('click', function () { clearInterval(iT); idezet(j); }); });
   if (!K.reduced) iT = setInterval(function () { idezet((iAkt + 1) % idz.length); }, 8000);
 
-  /* téglafal: a fény követi a kurzort, elengedve lassan visszaúszik középre */
-  var vSec = K.$('.velemeny'), vF = K.$('.velemeny__feny');
-  if (vSec && vF && K.canHover && !K.reduced) {
-    var fx = 0, fy = 0, tx = 0, ty = 0, fr = 0;
-    var fLep = function () {
-      fx += (tx - fx) * 0.09; fy += (ty - fy) * 0.09;
-      vF.style.transform = 'translate3d(' + fx.toFixed(1) + 'px,' + fy.toFixed(1) + 'px,0)';
-      fr = Math.abs(tx - fx) + Math.abs(ty - fy) > 0.4 ? requestAnimationFrame(fLep) : 0;
+  /* a fal: a kurzor egy gyertyát visz. A fény magától is lobog (zajból, nem szabályos ritmusban), néha megbicsaklik,
+     gyors mozgásra meginog és elhalványul, mint egy vitt gyertya lángja, megállva lassan megnyugszik. Érintőn a görgetés ingatja. */
+  var falS = K.$('.fal__sotet'), falL = K.$('.fal__lang');
+  addEventListener('load', function () { setTimeout(function () { K.html.classList.add('fal-be'); gyujt = performance.now(); }, 300); });
+  var gyujt = 0;
+  if (falS && falL) {
+    var px = innerWidth * (erinto ? .5 : .3), py = innerHeight * (erinto ? .4 : .46), tx = px, ty = py;
+    var zaj = 0, zCel = 0, zKov = 0, dip = 0, izg = 0, utY = scrollY;
+    if (!erinto) addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    else addEventListener('resize', function () { tx = innerWidth * .5; ty = innerHeight * .4; });
+    var lang = function (most) {
+      var t = most / 1000;
+      var dx = tx - px, dy = ty - py; px += dx * 0.075; py += dy * 0.075;
+      var seb = erinto ? Math.abs(scrollY - utY) : Math.sqrt(dx * dx + dy * dy) * 0.075; utY = scrollY;
+      izg += (Math.min(1, seb / 26) - izg) * (seb / 26 > izg ? 0.25 : 0.03);
+      if (most > zKov) { zCel = Math.random() * 2 - 1; zKov = most + 70 + Math.random() * 110 * (1 - izg * .6); }
+      zaj += (zCel - zaj) * (0.14 + izg * 0.2);
+      if (Math.random() < 0.0022 + izg * 0.02) dip = Math.max(dip, 0.18 + Math.random() * 0.22);
+      dip *= 0.92;
+      var lassu = Math.sin(t * 0.83) * 0.55 + Math.sin(t * 2.17 + 1.3) * 0.3 + Math.sin(t * 5.9 + 0.4) * 0.15;
+      var b = 1 + 0.07 * lassu + (0.1 + 0.12 * izg) * zaj - dip - 0.16 * izg;
+      var g = gyujt ? Math.min(1, (most - gyujt) / 1400) : 0;
+      b *= g < 1 ? (g < .18 ? g * 3.2 : g < .3 ? .58 - (g - .18) * 2 : .34 + (g - .3) * .94) : 1;
+      var jx = zaj * (2 + 7 * izg), jy = lassu * 1.6 - izg * 5;
+      var tr = 'translate3d(' + (px + jx).toFixed(1) + 'px,' + (py + jy).toFixed(1) + 'px,0) scale(';
+      falS.style.transform = tr + (0.86 + 0.16 * b).toFixed(3) + ')';
+      falL.style.transform = tr + (0.9 + 0.12 * b).toFixed(3) + ')';
+      falL.style.opacity = Math.max(0, Math.min(1, 0.2 + 0.62 * b)).toFixed(3);
+      requestAnimationFrame(lang);
     };
-    var fMegy = function () { if (!fr) fr = requestAnimationFrame(fLep); };
-    vSec.addEventListener('pointermove', function (e) { var r = vSec.getBoundingClientRect(); tx = e.clientX - r.left - r.width / 2; ty = e.clientY - r.top - r.height / 2; fMegy(); });
-    vSec.addEventListener('pointerleave', function () { tx = 0; ty = 0; fMegy(); });
+    if (K.reduced) { falS.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)'; falL.style.transform = falS.style.transform; falL.style.opacity = '.75'; }
+    else requestAnimationFrame(lang);
+  }
+
+  /* apró karika kurzor, csak egérrel */
+  if (!erinto && K.canHover) {
+    var kar = document.createElement('div'); kar.className = 'karika'; kar.setAttribute('aria-hidden', 'true'); kar.innerHTML = '<i></i><b></b>';
+    document.body.appendChild(kar); K.html.classList.add('van-karika');
+    addEventListener('pointermove', function (e) { kar.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)'; kar.classList.add('is-on'); }, { passive: true });
+    document.addEventListener('pointerover', function (e) { kar.classList.toggle('is-link', !!(e.target.closest && e.target.closest('a,button'))); });
+    document.documentElement.addEventListener('pointerleave', function () { kar.classList.remove('is-on'); });
   }
 
   K.startSmooth();
   K.html.classList.add('intro-done'); window.__kitReady = true;
+})();
+
+/* téglagomb: érintésre is látszódjon a besüppedés */
+(function () {
+  document.querySelectorAll('.gomb--tegla').forEach(function (g) {
+    var t;
+    g.addEventListener('pointerdown', function () { clearTimeout(t); g.classList.add('is-nyomva'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (e) {
+      g.addEventListener(e, function () { clearTimeout(t); t = setTimeout(function () { g.classList.remove('is-nyomva'); }, 140); });
+    });
+  });
 })();

@@ -32,12 +32,12 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </script>
 <link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/p-lepcso-1400.webp" imagesrcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w, img/p-lepcso-3200.webp 3200w" imagesizes="(min-aspect-ratio: 16/9) 100vw, 178vh" media="(orientation: landscape)">
-<link rel="preload" as="image" href="img/lepcsom-720.webp" imagesrcset="img/lepcsom-720.webp 720w, img/lepcsom-1080.webp 1080w" imagesizes="(min-aspect-ratio: 3/5) 100vw, 60vh" media="(orientation: portrait)">
+<link rel="preload" as="image" href="img/nyito-700.webp" imagesrcset="img/nyito-700.webp 700w, img/nyito-1060.webp 1060w" imagesizes="(min-width: 901px) 40vw, 92vw">
 <link rel="stylesheet" href="css/kit.css?v=9">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
+<div class="fal" aria-hidden="true"><div class="fal__kep"></div><div class="fal__szin"></div><div class="fal__lang"></div><div class="fal__sotet"></div></div>
 <a class="skip" href="#tartalom" data-i18n="skip">Ugrás a tartalomra</a>
 
 <header class="fejlec" data-fejlec>
@@ -61,20 +61,14 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </header>
 
 <main id="tartalom">
-  <div class="hero" id="top">
-    <picture>
-      <source media="(orientation: portrait)" srcset="img/lepcsom-720.webp 720w, img/lepcsom-1080.webp 1080w" sizes="(min-aspect-ratio: 3/5) 100vw, 60vh" width="1080" height="1800">
-      <img src="img/p-lepcso-1400.webp" srcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w, img/p-lepcso-3200.webp 3200w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" alt="Lépcső le a pincébe kovácsoltvas korláttal, alul lámpásban gyertya ég, mellette a pult vörös fénye" data-i18n-attr="alt:altHero">
-    </picture>
-  </div>
-
-  <section class="bevezet" aria-labelledby="h1">
-    <h1 id="h1" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h1>
-    <div class="bevezet__jobb">
-      <p data-i18n="bevP">Ötven féle gin és koktélok egy boltíves pincében. Az ajtó a Várkerületről nyílik, a bár a lépcső alján van.</p>
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="hero__szoveg">
+      <h1 id="h1" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h1>
+      <p class="hero__le" data-i18n="bevP">Ötven féle gin és koktélok egy boltíves pincében. Az ajtó a Várkerületről nyílik, a bár a lépcső alján van.</p>
       <p class="elo" data-elo></p>
-      <p class="gombsor"><a class="gomb" href="tel:+36709053604"><span data-i18n="foglal">Asztalfoglalás</span></a><a class="link" href="tel:+36709053604">+36 70 905 3604</a></p>
+      <p class="gombsor"><a class="gomb gomb--tegla" href="tel:+36709053604"><span data-i18n="foglal">Asztalfoglalás</span></a><a class="link" href="tel:+36709053604">+36 70 905 3604</a></p>
     </div>
+    <figure class="hero__kep"><img src="img/nyito-700.webp" srcset="img/nyito-700.webp 700w, img/nyito-1060.webp 1060w" sizes="(min-width: 901px) 40vw, 92vw" width="1060" height="1185" alt="Egy palack Harahorn gin két metszett kristálypohár között a sötét pulton" data-i18n-attr="alt:altHero"></figure>
   </section>
 
   <section class="ginek" id="ginek" aria-labelledby="ginekH" data-ginek>
@@ -105,6 +99,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
       <p data-i18n="pinceP">Az utcai ajtóból lépcső visz le a boltíves pincébe. A falak kőből és téglából vannak, a pult mögött vörös fény ég, a fülkékben gyertya és gin. Nyáron is hűvös marad.</p>
     </div>
     <div class="pince__kepek">
+      <figure class="kep kep--0"><img src="img/p-lepcso-1400.webp" srcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w" sizes="(min-width: 901px) 54vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Lépcső le a pincébe kovácsoltvas korláttal, alul lámpásban gyertya ég, mellette a pult vörös fénye" data-i18n-attr="alt:altLepcso"></figure>
       <figure class="kep kep--1"><img src="img/p-pult-1400.webp" srcset="img/p-pult-1400.webp 1400w, img/p-pult-2400.webp 2400w" sizes="(min-width: 901px) 54vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="A pult: mögötte vörösen világító polcok ginnel, fölötte lógó poharak, előtte a vörös fényű pultlap" data-i18n-attr="alt:altPult"></figure>
       <figure class="kep kep--2"><img src="img/p-fulke-1400.webp" srcset="img/p-fulke-1400.webp 1400w, img/p-fulke-2400.webp 2400w" sizes="(min-width: 901px) 38vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Kőfülke a boltív alatt: talpas pohárban gin-tonik, mellette lámpás, mécsesek és egy fehér Amuerte palack" data-i18n-attr="alt:altFulke"></figure>
       <figure class="kep kep--3"><img src="img/p-gyertya-1400.webp" srcset="img/p-gyertya-1400.webp 1400w, img/p-gyertya-2400.webp 2400w" sizes="(min-width: 901px) 32vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Gyertyatartó egy kőfülkében, előtte sorban Amuerte, Brockmans és Hendrick’s palackok" data-i18n-attr="alt:altGyertya"></figure>
@@ -122,8 +117,6 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
   </section>
 
   <section class="velemeny" id="velemenyek" aria-labelledby="velH">
-    <img class="velemeny__fal" src="img/fal-1600.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" aria-hidden="true">
-    <div class="velemeny__feny" aria-hidden="true"></div>
     <div class="velemeny__belul">
       <h2 id="velH" data-i18n="velH">Vélemények</h2>
       <div class="velemeny__lista">
@@ -153,7 +146,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
         <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/shelbysginbar/" rel="noopener">@shelbysginbar</a></dd></div>
       </dl>
       <p class="nyitva__megj" data-i18n="ajtoP">Az ajtó a Várkerületről nyílik, a bár a lépcső alján van. A hétvégi ajánlatokat, például a Black Gin Weekendet, az Instagramon írjuk ki.</p>
-      <p class="gombsor"><a class="gomb" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shelby%27s%20Gin%20Bar%2C%209400%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022." rel="noopener" data-i18n="utvonal">Útvonaltervezés</a></p>
+      <p class="gombsor"><a class="gomb gomb--tegla" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shelby%27s%20Gin%20Bar%2C%209400%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022." rel="noopener" data-i18n="utvonal">Útvonaltervezés</a></p>
       <div class="terkep" data-terkep="https://www.google.com/maps?q=Shelby%27s%20Gin%20Bar%2C%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022&amp;output=embed">
         <p><span data-i18n="terkepP">A térkép a Google szolgáltatása, és csak kattintásra töltődik be.</span><br>
         <button class="link" type="button" data-cim="Térkép" data-i18n="terkepGo">Térkép betöltése</button></p>
@@ -170,9 +163,9 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </footer>
 
 <script src="js/oldal.js"></script>
-<script src="js/szovegek.js?v=13"></script>
+<script src="js/szovegek.js?v=15"></script>
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/kit.js?v=13" defer></script>
-<script src="js/main.js?v=13" defer></script>
+<script src="js/main.js?v=15" defer></script>
 </body>
 </html>

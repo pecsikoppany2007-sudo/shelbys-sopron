@@ -3,7 +3,8 @@ window.SZOVEG = {
   de: {
     skip: 'Zum Inhalt springen', logoAria: "Shelby's Gin Bar, zurück nach oben", menu: 'Menü', bezar: 'Schließen', menuAria: 'Hauptmenü',
     n0: 'Gins', n1: 'Der Keller', n2: 'Getränkekarte', n3: 'Öffnungszeiten', foglal: 'Tisch reservieren',
-    altHero: 'Treppe hinunter in den Keller mit schmiedeeisernem Geländer, unten brennt eine Kerze in einer Laterne, daneben das rote Licht der Theke',
+    altHero: 'Eine Flasche Harahorn Gin zwischen zwei geschliffenen Kristallgläsern auf der dunklen Theke',
+    altLepcso: 'Treppe hinunter in den Keller mit schmiedeeisernem Geländer, unten brennt eine Kerze in einer Laterne, daneben das rote Licht der Theke',
     h1: 'Gin-Bar in Sopron, im Keller der Várkerület 22',
     bevP: 'Fünfzig Sorten Gin und Cocktails in einem Gewölbekeller. Die Tür geht von der Várkerület ab, die Bar liegt am Fuß der Treppe.',
     ginekH: 'Fünfzig Sorten Gin',
@@ -30,7 +31,8 @@ window.SZOVEG = {
   en: {
     skip: 'Skip to content', logoAria: "Shelby's Gin Bar, back to top", menu: 'Menu', bezar: 'Close', menuAria: 'Main menu',
     n0: 'Gins', n1: 'The cellar', n2: 'Drinks', n3: 'Opening hours', foglal: 'Book a table',
-    altHero: 'Stairs down to the cellar with a wrought-iron railing, a candle burning in a lantern at the bottom and the red glow of the bar beside it',
+    altHero: 'A bottle of Harahorn gin between two cut-crystal glasses on the dark bar',
+    altLepcso: 'Stairs down to the cellar with a wrought-iron railing, a candle burning in a lantern at the bottom and the red glow of the bar beside it',
     h1: 'A gin bar in Sopron, in the cellar of Várkerület 22',
     bevP: 'Fifty kinds of gin and cocktails in a vaulted cellar. The door opens onto Várkerület, and the bar is at the bottom of the stairs.',
     ginekH: 'Fifty kinds of gin',
