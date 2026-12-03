@@ -28,228 +28,151 @@
 try{l=localStorage.getItem(r+'-lang')}catch(e){}
 if(!l||L.indexOf(l)<0){var n=(navigator.languages||[navigator.language||'hu']).map(function(x){return String(x).slice(0,2)});l=n.filter(function(x){return L.indexOf(x)>-1})[0]||'en'}
 if(l!=='hu'){h.classList.add('lang-pending');setTimeout(function(){h.classList.remove('lang-pending')},3000)}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-anim')})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-anim');if(!matchMedia('(hover: hover) and (pointer: fine)').matches||innerWidth<=900)h.classList.add('erinto')})();
 </script>
-<link rel="preload" href="fonts/brygada-1918-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-1400.webp" imagesrcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" imagesizes="(min-aspect-ratio: 16/9) 100vw, 178vh" media="(orientation: landscape)">
-<link rel="preload" as="image" href="img/herom-900.webp" imagesrcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" imagesizes="62vh" media="(orientation: portrait)">
+<link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/p-lepcso-1400.webp" imagesrcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w, img/p-lepcso-3200.webp 3200w" imagesizes="(min-aspect-ratio: 16/9) 100vw, 178vh" media="(orientation: landscape)">
+<link rel="preload" as="image" href="img/lepcsom-720.webp" imagesrcset="img/lepcsom-720.webp 720w, img/lepcsom-1080.webp 1080w" imagesizes="(min-aspect-ratio: 3/5) 100vw, 60vh" media="(orientation: portrait)">
 <link rel="stylesheet" href="css/kit.css?v=9">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
-<div class="nyito" id="nyito" aria-hidden="true"><canvas class="nyito__logo" width="1120" height="566"></canvas></div>
-<script>(function(){var d=document.documentElement;try{if(!sessionStorage.getItem('shelbys-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('ny-fut','intro-on');var c=document.querySelector('.nyito__logo'),x=c.getContext('2d'),i=new Image();i.onload=function(){x.drawImage(i,0,0,c.width,c.height);x.globalCompositeOperation='source-in';var g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#e7c77c');g.addColorStop(1,'#c99f4f');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);};i.src='img/logo-maszk.webp';}}catch(e){}})();</script>
-<div class="fal" aria-hidden="true"><div class="fal__kep"></div><div class="fal__tonus"></div><div class="fal__alja"></div><div class="fal__szin"></div><div class="fal__sotet"></div></div>
 <a class="skip" href="#tartalom" data-i18n="skip">Ugrás a tartalomra</a>
-<div class="szemcse" aria-hidden="true"></div>
 
 <header class="fejlec" data-fejlec>
-  <a class="fejlec__logo" href="#top" aria-label="Shelby's Gin Bar, vissza az oldal tetejére" data-i18n-attr="aria-label:logoAria"><img src="img/logo-word.svg" width="3387" height="1710" alt=""></a>
-  <span class="fejlec__hol" aria-hidden="true"><span data-hol></span></span>
-  <div class="nyelv" role="group" aria-label="Nyelv / Sprache / Language">
-    <button type="button" data-lang="hu" lang="hu" aria-pressed="true">HU</button>
-    <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
-    <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
-  </div>
-  <a class="rez fejlec__asztal" href="tel:+36709053604"><span class="rez__t"><span class="rez__b" data-i18n="foglal">Asztalfoglalás</span></span></a>
-  <button class="rez rez--kont fejlec__gomb" type="button" data-menu-gomb aria-expanded="false" aria-controls="menu"><span class="rez__t"><span class="rez__b"><span class="fejlec__nyit" data-i18n="menu">Menü</span><span class="fejlec__zar" data-i18n="bezar">Bezár</span></span></span></button>
+  <a class="fejlec__logo" href="#top" aria-label="Shelby's Gin Bar, vissza az oldal tetejére" data-i18n-attr="aria-label:logoAria"><img src="img/logo-word.svg?v=13" width="3387" height="1710" alt=""></a>
+  <button class="fejlec__gomb" type="button" data-menu-gomb aria-expanded="false" aria-controls="menu"><span class="fejlec__nyit" data-i18n="menu">Menü</span><span class="fejlec__zar" data-i18n="bezar">Bezár</span></button>
   <nav class="menu" id="menu" data-menu aria-label="Fő menü" data-i18n-attr="aria-label:menuAria">
-    <div class="menu__lista">
-      <a href="#ginek" data-kep="img/i-polc-900.webp" style="--i:0"><span data-i18n="n0">Ginek</span></a>
-      <a href="#pince" data-kep="img/p-lepcso-1400.webp" style="--i:1"><span data-i18n="n1">A pince</span></a>
-      <a href="#itallap" data-kep="img/i-lila-900.webp" style="--i:2"><span data-i18n="n2">Itallap</span></a>
-      <a href="#velemenyek" data-kep="img/i-koktel-900.webp" style="--i:3"><span data-i18n="velH">Vélemények</span></a>
-      <a href="#nyitva" data-kep="img/ajto-800.webp" style="--i:4"><span data-i18n="n3">Nyitvatartás</span></a>
+    <ul class="menu__lista">
+      <li><a href="#ginek" data-i18n="n0">Ginek</a></li>
+      <li><a href="#pince" data-i18n="n1">A pince</a></li>
+      <li><a href="#itallap" data-i18n="n2">Itallap</a></li>
+      <li><a href="#nyitva" data-i18n="n3">Nyitvatartás</a></li>
+    </ul>
+    <div class="nyelv" role="group" aria-label="Nyelv / Sprache / Language">
+      <button type="button" data-lang="hu" lang="hu" aria-pressed="true">HU</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
     </div>
-    <figure class="menu__kep" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="900" height="1125" data-menu-kep></figure>
-    <div class="menu__also">
-      <p>9400 Sopron, Várkerület 22.</p>
-      <p><a class="lit" href="tel:+36709053604">+36 70 905 3604</a></p>
-      <p><a class="lit" href="https://www.instagram.com/shelbysginbar/" rel="noopener">Instagram</a></p>
-    </div>
+    <a class="gomb menu__foglal" href="tel:+36709053604" data-i18n="foglal">Asztalfoglalás</a>
+    <p class="menu__also">9400 Sopron, Várkerület 22.<br><a href="tel:+36709053604">+36 70 905 3604</a></p>
   </nav>
 </header>
 
 <main id="tartalom">
-  <section class="hero" id="top" aria-labelledby="h1">
-    <div class="tabla tabla--bal" aria-hidden="true"><img src="img/logo-word.svg" width="3387" height="1710" alt=""></div>
-    <div class="tabla tabla--jobb" data-tabla>
-      <p class="tabla__cim" data-i18n="hpCim">Nyitvatartás</p>
-      <p data-nap="2 3 4"><span data-i18n="hp1">Kedd–csütörtök</span><b>18:00–24:00</b></p>
-      <p data-nap="5 6"><span data-i18n="hp2">Péntek–szombat</span><b>18:00–02:00</b></p>
-      <p data-nap="0 1"><span data-i18n="hp3">Hétfő és vasárnap</span><b data-i18n="zarva">zárva</b></p>
-    </div>
-    <div class="hero__kep" data-hero>
-      <picture>
-        <source media="(orientation: portrait)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" sizes="62vh" width="1400" height="1750">
-        <img class="hero__alap" src="img/hero-1400.webp" srcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" fetchpriority="high" alt="A pult este: elöl a Shelby’s Gin Bar itallapja, egy Oude Genever palack és két metszett kristálypohár, mögöttük vörösen világító polcok" data-i18n-attr="alt:altHero">
-      </picture>
-      <picture class="hero__vilag" aria-hidden="true">
-        <source media="(orientation: portrait)" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w, img/herom-2240.webp 2240w" sizes="62vh" width="1400" height="1750">
-        <img src="img/hero-1400.webp" srcset="img/hero-1400.webp 1400w, img/hero-2400.webp 2400w, img/hero-3200.webp 3200w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" alt="">
-      </picture>
-      <picture class="hero__fenyek" aria-hidden="true">
-        <source media="(orientation: portrait)" srcset="img/herom-feny-900.webp" width="900" height="1125">
-        <img src="img/hero-feny-1400.webp" width="1400" height="788" alt="">
-      </picture>
-    </div>
-    <div class="hero__also">
-      <h1 class="hero__cim" id="h1" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h1>
-      <p class="hero__sor"><span class="most" data-most></span><a class="rez" href="tel:+36709053604"><span class="rez__t"><span class="rez__b"><span data-i18n="foglal">Asztalfoglalás</span> <small>+36 70 905 3604</small></span></span></a></p>
+  <div class="hero" id="top">
+    <picture>
+      <source media="(orientation: portrait)" srcset="img/lepcsom-720.webp 720w, img/lepcsom-1080.webp 1080w" sizes="(min-aspect-ratio: 3/5) 100vw, 60vh" width="1080" height="1800">
+      <img src="img/p-lepcso-1400.webp" srcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w, img/p-lepcso-3200.webp 3200w" sizes="(min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" alt="Lépcső le a pincébe kovácsoltvas korláttal, alul lámpásban gyertya ég, mellette a pult vörös fénye" data-i18n-attr="alt:altHero">
+    </picture>
+  </div>
+
+  <section class="bevezet" aria-labelledby="h1">
+    <h1 id="h1" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h1>
+    <div class="bevezet__jobb">
+      <p data-i18n="bevP">Ötven féle gin és koktélok egy boltíves pincében. Az ajtó a Várkerületről nyílik, a bár a lépcső alján van.</p>
+      <p class="elo" data-elo></p>
+      <p class="gombsor"><a class="gomb" href="tel:+36709053604"><span data-i18n="foglal">Asztalfoglalás</span></a><a class="link" href="tel:+36709053604">+36 70 905 3604</a></p>
     </div>
   </section>
 
   <section class="ginek" id="ginek" aria-labelledby="ginekH" data-ginek>
     <div class="ginek__ragad">
       <div class="ginek__fej">
-        <h2 id="ginekH" data-i18n="ginekH" data-gyul>Ötven féle gin</h2>
-        <p data-i18n="ginekP">A pulton álló palackokban fényfüzér ég. Kattintással lekapcsolhatja őket.</p>
+        <h2 id="ginekH" data-i18n="ginekH">Ötven féle gin</h2>
+        <p data-i18n="ginekP">A pulton álló palackokban fényfüzér ég. A többi gin a pult mögötti polcokon áll.</p>
       </div>
-      <div class="ginek__szin" aria-hidden="true"></div>
-      <div class="ginek__pult" aria-hidden="true"></div>
-      <ol class="ginek__sor" data-ginsor>
-        <li class="gin" style="--ar:0.4059;--szin:#cfe0ff;--i:0" data-gin="0">
-          <button class="gin__palack" type="button" aria-pressed="false" aria-label="Gin Mare">
-            <img src="img/palack-ginmare-be-560.webp" srcset="img/palack-ginmare-be-560.webp 227w, img/palack-ginmare-be-1100.webp 446w, img/palack-ginmare-be-1400.webp 568w" sizes="(min-width: 901px) 252px, 170px" width="227" height="560" alt="" loading="lazy" decoding="async">
-            <img class="gin__tukor" aria-hidden="true" src="img/palack-ginmare-be-560.webp" srcset="img/palack-ginmare-be-560.webp 227w, img/palack-ginmare-be-1100.webp 446w, img/palack-ginmare-be-1400.webp 568w" sizes="(min-width: 901px) 252px, 170px" width="227" height="560" alt="" loading="lazy" decoding="async">
-          </button>
-        </li>
-        <li class="gin" style="--ar:0.3131;--szin:#fff0d6;--i:1" data-gin="1">
-          <button class="gin__palack" type="button" aria-pressed="false" aria-label="The Botanist">
-            <img src="img/palack-botanist-be-560.webp" srcset="img/palack-botanist-be-560.webp 175w, img/palack-botanist-be-1100.webp 344w, img/palack-botanist-be-1400.webp 438w" sizes="(min-width: 901px) 194px, 132px" width="175" height="560" alt="" loading="lazy" decoding="async">
-            <img class="gin__tukor" aria-hidden="true" src="img/palack-botanist-be-560.webp" srcset="img/palack-botanist-be-560.webp 175w, img/palack-botanist-be-1100.webp 344w, img/palack-botanist-be-1400.webp 438w" sizes="(min-width: 901px) 194px, 132px" width="175" height="560" alt="" loading="lazy" decoding="async">
-          </button>
-        </li>
-        <li class="gin" style="--ar:0.2593;--szin:#f3ead8;--i:2" data-gin="2">
-          <button class="gin__palack" type="button" aria-pressed="false" aria-label="Bobby’s">
-            <img src="img/palack-bobbys-be-560.webp" srcset="img/palack-bobbys-be-560.webp 145w, img/palack-bobbys-be-1100.webp 285w, img/palack-bobbys-be-1400.webp 363w" sizes="(min-width: 901px) 161px, 109px" width="145" height="560" alt="" loading="lazy" decoding="async">
-            <img class="gin__tukor" aria-hidden="true" src="img/palack-bobbys-be-560.webp" srcset="img/palack-bobbys-be-560.webp 145w, img/palack-bobbys-be-1100.webp 285w, img/palack-bobbys-be-1400.webp 363w" sizes="(min-width: 901px) 161px, 109px" width="145" height="560" alt="" loading="lazy" decoding="async">
-          </button>
-        </li>
-        <li class="gin" style="--ar:0.3732;--szin:#ffbf4d;--i:3" data-gin="3">
-          <button class="gin__palack" type="button" aria-pressed="false" aria-label="Albert Michler">
-            <img src="img/palack-michler-be-560.webp" srcset="img/palack-michler-be-560.webp 209w, img/palack-michler-be-1100.webp 411w, img/palack-michler-be-1400.webp 523w" sizes="(min-width: 901px) 231px, 157px" width="209" height="560" alt="" loading="lazy" decoding="async">
-            <img class="gin__tukor" aria-hidden="true" src="img/palack-michler-be-560.webp" srcset="img/palack-michler-be-560.webp 209w, img/palack-michler-be-1100.webp 411w, img/palack-michler-be-1400.webp 523w" sizes="(min-width: 901px) 231px, 157px" width="209" height="560" alt="" loading="lazy" decoding="async">
-          </button>
-        </li>
-        <li class="gin" style="--ar:0.3571;--szin:#4dff6a;--i:4" data-gin="4">
-          <button class="gin__palack" type="button" aria-pressed="false" aria-label="Tanqueray">
-            <img src="img/palack-tanqueray-be-560.webp" srcset="img/palack-tanqueray-be-560.webp 200w, img/palack-tanqueray-be-1100.webp 393w, img/palack-tanqueray-be-1400.webp 500w" sizes="(min-width: 901px) 221px, 150px" width="200" height="560" alt="" loading="lazy" decoding="async">
-            <img class="gin__tukor" aria-hidden="true" src="img/palack-tanqueray-be-560.webp" srcset="img/palack-tanqueray-be-560.webp 200w, img/palack-tanqueray-be-1100.webp 393w, img/palack-tanqueray-be-1400.webp 500w" sizes="(min-width: 901px) 221px, 150px" width="200" height="560" alt="" loading="lazy" decoding="async">
-          </button>
-        </li>
-        <li class="gin" style="--ar:0.4307;--szin:#ffb070;--i:5" data-gin="5">
-          <button class="gin__palack" type="button" aria-pressed="false" aria-label="Opihr">
-            <img src="img/palack-opihr-be-560.webp" srcset="img/palack-opihr-be-560.webp 241w, img/palack-opihr-be-1100.webp 474w, img/palack-opihr-be-1400.webp 603w" sizes="(min-width: 901px) 267px, 181px" width="241" height="560" alt="" loading="lazy" decoding="async">
-            <img class="gin__tukor" aria-hidden="true" src="img/palack-opihr-be-560.webp" srcset="img/palack-opihr-be-560.webp 241w, img/palack-opihr-be-1100.webp 474w, img/palack-opihr-be-1400.webp 603w" sizes="(min-width: 901px) 267px, 181px" width="241" height="560" alt="" loading="lazy" decoding="async">
-          </button>
-        </li>
-        <li class="gin" style="--ar:0.3532;--szin:#ff3d5a;--i:6" data-gin="6">
-          <button class="gin__palack" type="button" aria-pressed="false" aria-label="Whitley Neill">
-            <img src="img/palack-whitley-be-560.webp" srcset="img/palack-whitley-be-560.webp 198w, img/palack-whitley-be-1100.webp 389w, img/palack-whitley-be-1400.webp 495w" sizes="(min-width: 901px) 219px, 148px" width="198" height="560" alt="" loading="lazy" decoding="async">
-            <img class="gin__tukor" aria-hidden="true" src="img/palack-whitley-be-560.webp" srcset="img/palack-whitley-be-560.webp 198w, img/palack-whitley-be-1100.webp 389w, img/palack-whitley-be-1400.webp 495w" sizes="(min-width: 901px) 219px, 148px" width="198" height="560" alt="" loading="lazy" decoding="async">
-          </button>
-        </li>
-      </ol>
       <div class="ginek__info" aria-live="polite">
-        <p class="ginek__szam"><span data-ginszam>1</span> / 7</p>
         <p class="ginek__nev" data-ginnev>Gin Mare</p>
         <p class="ginek__le" data-ginle></p>
-        <p class="ginek__titok" data-i18n="titok">Mind a hét palackot lekapcsolta. A többi negyvenhárom a pult mögött ég tovább.</p>
       </div>
+      <ul class="ginek__sor" data-ginsor tabindex="0" aria-labelledby="ginekH">
+        <li class="gin" style="--ar:0.4059"><img src="img/palack-ginmare-be-560.webp" srcset="img/palack-ginmare-be-560.webp 227w, img/palack-ginmare-be-1100.webp 446w, img/palack-ginmare-be-1400.webp 568w" sizes="(min-width: 901px) 23vh, 130px" width="227" height="560" alt="Gin Mare" loading="lazy" decoding="async"></li>
+        <li class="gin" style="--ar:0.3131"><img src="img/palack-botanist-be-560.webp" srcset="img/palack-botanist-be-560.webp 175w, img/palack-botanist-be-1100.webp 344w, img/palack-botanist-be-1400.webp 438w" sizes="(min-width: 901px) 18vh, 100px" width="175" height="560" alt="The Botanist" loading="lazy" decoding="async"></li>
+        <li class="gin" style="--ar:0.2593"><img src="img/palack-bobbys-be-560.webp" srcset="img/palack-bobbys-be-560.webp 145w, img/palack-bobbys-be-1100.webp 285w, img/palack-bobbys-be-1400.webp 363w" sizes="(min-width: 901px) 15vh, 83px" width="145" height="560" alt="Bobby’s" loading="lazy" decoding="async"></li>
+        <li class="gin" style="--ar:0.3732"><img src="img/palack-michler-be-560.webp" srcset="img/palack-michler-be-560.webp 209w, img/palack-michler-be-1100.webp 411w, img/palack-michler-be-1400.webp 523w" sizes="(min-width: 901px) 21vh, 120px" width="209" height="560" alt="Albert Michler" loading="lazy" decoding="async"></li>
+        <li class="gin" style="--ar:0.3571"><img src="img/palack-tanqueray-be-560.webp" srcset="img/palack-tanqueray-be-560.webp 200w, img/palack-tanqueray-be-1100.webp 393w, img/palack-tanqueray-be-1400.webp 500w" sizes="(min-width: 901px) 20vh, 115px" width="200" height="560" alt="Tanqueray" loading="lazy" decoding="async"></li>
+        <li class="gin" style="--ar:0.4307"><img src="img/palack-opihr-be-560.webp" srcset="img/palack-opihr-be-560.webp 241w, img/palack-opihr-be-1100.webp 474w, img/palack-opihr-be-1400.webp 603w" sizes="(min-width: 901px) 25vh, 138px" width="241" height="560" alt="Opihr" loading="lazy" decoding="async"></li>
+        <li class="gin" style="--ar:0.3532"><img src="img/palack-whitley-be-560.webp" srcset="img/palack-whitley-be-560.webp 198w, img/palack-whitley-be-1100.webp 389w, img/palack-whitley-be-1400.webp 495w" sizes="(min-width: 901px) 20vh, 113px" width="198" height="560" alt="Whitley Neill" loading="lazy" decoding="async"></li>
+      </ul>
     </div>
   </section>
 
-  <section class="pince" id="pince" aria-labelledby="pinceH" data-pince>
-    <div class="pince__ragad">
-      <figure class="pince__kep is-be" data-pk="0"><img src="img/p-lepcso-1400.webp" srcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w, img/p-lepcso-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="Lépcső le a pincébe kovácsoltvas korláttal, alul lámpás és a pult vörös fénye" data-i18n-attr="alt:altLepcso"></figure>
-      <figure class="pince__kep" data-pk="1"><img src="img/p-pult-1400.webp" srcset="img/p-pult-1400.webp 1400w, img/p-pult-2400.webp 2400w, img/p-pult-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="A pult: mögötte vörösen világító polcok ginnel, fölötte lógó poharak, előtte a vörös fényű pultlap" data-i18n-attr="alt:altPult"></figure>
-      <figure class="pince__kep" data-pk="2"><img src="img/p-polc-1400.webp" srcset="img/p-polc-1400.webp 1400w, img/p-polc-2400.webp 2400w, img/p-polc-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="A vörösen világító hátsó polc, fölötte fejjel lefelé lógó talpas poharak" data-i18n-attr="alt:altPolc"></figure>
-      <figure class="pince__kep" data-pk="3"><img src="img/p-fulke-1400.webp" srcset="img/p-fulke-1400.webp 1400w, img/p-fulke-2400.webp 2400w, img/p-fulke-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="Kőfülke a boltív alatt: talpas pohárban gin-tonik, mellette lámpás, mécsesek és egy fehér Amuerte palack" data-i18n-attr="alt:altFulke"></figure>
-      <figure class="pince__kep" data-pk="4"><img src="img/p-gyertya-1400.webp" srcset="img/p-gyertya-1400.webp 1400w, img/p-gyertya-2400.webp 2400w, img/p-gyertya-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="Gyertyatartó egy kőfülkében, előtte sorban Amuerte, Brockmans és Hendrick’s palackok" data-i18n-attr="alt:altGyertya"></figure>
-      <figure class="pince__kep" data-pk="5"><img src="img/p-boltiv-1400.webp" srcset="img/p-boltiv-1400.webp 1400w, img/p-boltiv-2400.webp 2400w, img/p-boltiv-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="Négy gin a pulton, Tanqueray Royale, Ginato, Windspiel és Macaronesian White, fölöttük téglaboltozat és kovácsoltvas csillár" data-i18n-attr="alt:altBoltiv"></figure>
-      <figure class="pince__kep" data-pk="6"><img src="img/p-vege-1400.webp" srcset="img/p-vege-1400.webp 1400w, img/p-vege-2400.webp 2400w, img/p-vege-3200.webp 3200w" sizes="(max-width: 900px) 134vw, (min-aspect-ratio: 16/9) 100vw, 178vh" width="2400" height="1350" loading="lazy" decoding="async" alt="A boltív végében Amuerte és MOM ginek sorban, fölöttük a kőboltozat" data-i18n-attr="alt:altVege"></figure>
-      <div class="pince__szoveg">
-        <h2 id="pinceH" data-i18n="pinceH" data-gyul>Lent a pincében</h2>
-        <p data-i18n="pinceP">Az utcai ajtóból lépcső visz le a boltíves pincébe. A falak kőből és téglából vannak, a pult mögött vörös fény ég, a fülkékben gyertya és gin. Nyáron is hűvös marad.</p>
-        <p class="pince__felirat" aria-live="polite" data-pfelirat></p>
-      </div>
+  <section class="pince" id="pince" aria-labelledby="pinceH">
+    <div class="pince__szoveg">
+      <h2 id="pinceH" data-i18n="pinceH">Lent a pincében</h2>
+      <p data-i18n="pinceP">Az utcai ajtóból lépcső visz le a boltíves pincébe. A falak kőből és téglából vannak, a pult mögött vörös fény ég, a fülkékben gyertya és gin. Nyáron is hűvös marad.</p>
+    </div>
+    <div class="pince__kepek">
+      <figure class="kep kep--1"><img src="img/p-pult-1400.webp" srcset="img/p-pult-1400.webp 1400w, img/p-pult-2400.webp 2400w" sizes="(min-width: 901px) 54vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="A pult: mögötte vörösen világító polcok ginnel, fölötte lógó poharak, előtte a vörös fényű pultlap" data-i18n-attr="alt:altPult"></figure>
+      <figure class="kep kep--2"><img src="img/p-fulke-1400.webp" srcset="img/p-fulke-1400.webp 1400w, img/p-fulke-2400.webp 2400w" sizes="(min-width: 901px) 38vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Kőfülke a boltív alatt: talpas pohárban gin-tonik, mellette lámpás, mécsesek és egy fehér Amuerte palack" data-i18n-attr="alt:altFulke"></figure>
+      <figure class="kep kep--3"><img src="img/p-gyertya-1400.webp" srcset="img/p-gyertya-1400.webp 1400w, img/p-gyertya-2400.webp 2400w" sizes="(min-width: 901px) 32vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Gyertyatartó egy kőfülkében, előtte sorban Amuerte, Brockmans és Hendrick’s palackok" data-i18n-attr="alt:altGyertya"></figure>
+      <figure class="kep kep--4"><img src="img/p-boltiv-1400.webp" srcset="img/p-boltiv-1400.webp 1400w, img/p-boltiv-2400.webp 2400w" sizes="(min-width: 901px) 54vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Négy gin a pulton, Tanqueray Royale, Ginato, Windspiel és Macaronesian White, fölöttük téglaboltozat és kovácsoltvas csillár" data-i18n-attr="alt:altBoltiv"></figure>
     </div>
   </section>
 
   <section class="itallap" id="itallap" aria-labelledby="itallapH">
     <div class="itallap__bal">
-      <h2 id="itallapH" data-i18n="itallapH" data-gyul>Itallap</h2>
+      <h2 id="itallapH" data-i18n="itallapH">Itallap</h2>
       <p data-i18n="itallapP">Az árak forintban, a bárban használt itallap szerint, és változhatnak. A többi ginről a pultnál kérdezzen.</p>
-      <div class="itallap__kepek" aria-hidden="true">
-        <img class="is-be" data-ik="0" src="img/i-lila-900.webp" srcset="img/i-lila-900.webp 900w, img/i-lila-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
-        <img data-ik="1" src="img/i-polc-900.webp" srcset="img/i-polc-900.webp 900w, img/i-polc-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
-        <img data-ik="2" src="img/i-koktel-900.webp" srcset="img/i-koktel-900.webp 900w, img/i-koktel-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
-        <img data-ik="3" src="img/i-gt-900.webp" srcset="img/i-gt-900.webp 900w, img/i-gt-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
-        <img data-ik="4" src="img/i-tal-900.webp" srcset="img/i-tal-900.webp 900w, img/i-tal-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="900" height="1125" loading="lazy" decoding="async" alt="">
-      </div>
+      <figure class="kep itallap__kep"><img src="img/herom-900.webp" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w" sizes="(min-width: 901px) 30vw, 100vw" width="1400" height="1750" loading="lazy" decoding="async" alt="A pulton a Shelby’s Gin Bar itallapja, egy Oude Genever palack és két metszett kristálypohár" data-i18n-attr="alt:altItallap"></figure>
     </div>
     <div class="itallap__lista" data-itallap></div>
   </section>
 
   <section class="velemeny" id="velemenyek" aria-labelledby="velH">
-    <h2 class="kiscim" id="velH" data-i18n="velH">Vélemények</h2>
-    <p class="velemeny__ert" data-i18n="velP">5,0 a Google-on, több mint kétszáz értékelés alapján</p>
-    <div class="velemeny__lista" data-idezetek>
-      <blockquote class="idezet is-be"><p>„Minőségi ginek, közben minőségi zenék, kedves kiszolgálás. Mi kell még?”</p><footer>Blanka Zsófia</footer></blockquote>
-      <blockquote class="idezet"><p>„Hozzáértő pultos, a tulaj egyszemélyben.”</p><footer>Zsolt Zolnay</footer></blockquote>
-      <blockquote class="idezet"><p>„Egy nyári meleg estén tökéletes választásnak bizonyult a hűvös hely.”</p><footer>Kinga Wentzel</footer></blockquote>
-    </div>
-    <div class="velemeny__gombok" role="group" aria-label="Vélemények" data-i18n-attr="aria-label:velH" data-idezetgombok>
-      <button type="button" aria-pressed="true">Blanka Zsófia</button>
-      <button type="button" aria-pressed="false">Zsolt Zolnay</button>
-      <button type="button" aria-pressed="false">Kinga Wentzel</button>
-    </div>
-    <div class="velemeny__ir">
-      <p data-i18n="irP">Járt már nálunk? Írja meg, milyen volt.</p>
-      <a class="rez velemeny__gomb" href="https://search.google.com/local/writereview?placeid=ChIJD13xaHc9bEcRM-7nS6UxZY8" target="_blank" rel="noopener"><span class="rez__t"><span class="rez__b" data-i18n="irGomb">Értékelés a Google-on</span></span></a>
+    <img class="velemeny__fal" src="img/fal-1600.webp" width="1600" height="900" alt="" loading="lazy" decoding="async" aria-hidden="true">
+    <div class="velemeny__feny" aria-hidden="true"></div>
+    <div class="velemeny__belul">
+      <h2 id="velH" data-i18n="velH">Vélemények</h2>
+      <div class="velemeny__lista">
+        <blockquote class="idezet is-be"><p>„Minőségi ginek, közben minőségi zenék, kedves kiszolgálás. Mi kell még?”</p></blockquote>
+        <blockquote class="idezet"><p>„Hozzáértő pultos, a tulaj egyszemélyben.”</p></blockquote>
+        <blockquote class="idezet"><p>„Egy nyári meleg estén tökéletes választásnak bizonyult a hűvös hely.”</p></blockquote>
+      </div>
+      <div class="velemeny__nevek" role="group" aria-label="Vélemények" data-i18n-attr="aria-label:velH" data-idezetgombok>
+        <button type="button" aria-pressed="true">Blanka Zsófia</button>
+        <button type="button" aria-pressed="false">Zsolt Zolnay</button>
+        <button type="button" aria-pressed="false">Kinga Wentzel</button>
+      </div>
+      <p class="velemeny__also"><span data-i18n="velP">5,0 a Google-on, több mint kétszáz értékelés alapján.</span> <a class="link" href="https://search.google.com/local/writereview?placeid=ChIJD13xaHc9bEcRM-7nS6UxZY8" target="_blank" rel="noopener" data-i18n="irGomb">Írjon véleményt</a></p>
     </div>
   </section>
 
   <section class="nyitva" id="nyitva" aria-labelledby="nyitvaH">
-    <h2 class="kiscim" id="nyitvaH" data-i18n="nyitvaH">Nyitvatartás és cím</h2>
-    <p class="nyitva__ma" data-ma data-gyul></p>
-    <p class="nyitva__hatra" data-hatra></p>
-    <div class="nyitva__racs">
-      <figure class="nyitva__ajto"><img src="img/ajto-800.webp" srcset="img/ajto-800.webp 800w, img/ajto-1100.webp 1100w, img/ajto-1600.webp 1600w" sizes="(min-width: 901px) 30vw, 100vw" width="1100" height="1953" loading="lazy" decoding="async" alt="A bár bejárata este a Várkerületen: sötét faajtó, fölötte aranyszínű Shelby’s Gin Bar felirat" data-i18n-attr="alt:altAjto"></figure>
-      <div class="nyitva__adat">
-        <div data-nyitvatartas><table><caption class="sr" data-i18n="nyitvaCap">Nyitvatartás</caption><tbody></tbody></table>
-        <ul class="kivetelek" data-kivetelek hidden></ul></div>
-        <dl class="adat">
-          <div><dt data-i18n="cimK">Cím</dt><dd>9400 Sopron, Várkerület 22.</dd></div>
-          <div><dt data-i18n="telK">Telefon</dt><dd><a href="tel:+36709053604">+36 70 905 3604</a></dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/shelbysginbar/" rel="noopener">@shelbysginbar</a></dd></div>
-        </dl>
-        <p class="nyitva__megj" data-i18n="ajtoP">Az ajtó a Várkerületről nyílik, a bár a lépcső alján van. A hétvégi ajánlatokat, például a Black Gin Weekendet, az Instagramon írjuk ki.</p>
-        <p><a class="rez utvonal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shelby%27s%20Gin%20Bar%2C%209400%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022." rel="noopener" data-utvonal><span class="rez__t"><span class="rez__b" data-i18n="utvonal">Útvonaltervezés</span></span></a></p>
-        <div class="terkep" data-terkep="https://www.google.com/maps?q=Shelby%27s%20Gin%20Bar%2C%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022&amp;output=embed">
-          <p><span data-i18n="terkepP">A térkép a Google szolgáltatása, és csak kattintásra töltődik be.</span><br>
-          <button class="rez rez--kont" type="button" data-cim="Térkép"><span class="rez__t"><span class="rez__b" data-i18n="terkepGo">Térkép betöltése</span></span></button></p>
-        </div>
+    <figure class="kep nyitva__ajto"><img src="img/ajto-800.webp" srcset="img/ajto-800.webp 800w, img/ajto-1100.webp 1100w, img/ajto-1600.webp 1600w" sizes="(min-width: 901px) 34vw, 100vw" width="1100" height="1953" loading="lazy" decoding="async" alt="A bár bejárata este a Várkerületen: sötét faajtó, fölötte aranyszínű Shelby’s Gin Bar felirat" data-i18n-attr="alt:altAjto"></figure>
+    <div class="nyitva__adat">
+      <h2 id="nyitvaH" data-i18n="nyitvaH">Nyitvatartás és cím</h2>
+      <p class="elo" data-elo></p>
+      <div data-nyitvatartas><table><caption class="sr" data-i18n="nyitvaCap">Nyitvatartás</caption><tbody></tbody></table>
+      <ul class="kivetelek" data-kivetelek hidden></ul></div>
+      <dl class="adat">
+        <div><dt data-i18n="cimK">Cím</dt><dd>9400 Sopron, Várkerület 22.</dd></div>
+        <div><dt data-i18n="telK">Telefon</dt><dd><a href="tel:+36709053604">+36 70 905 3604</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/shelbysginbar/" rel="noopener">@shelbysginbar</a></dd></div>
+      </dl>
+      <p class="nyitva__megj" data-i18n="ajtoP">Az ajtó a Várkerületről nyílik, a bár a lépcső alján van. A hétvégi ajánlatokat, például a Black Gin Weekendet, az Instagramon írjuk ki.</p>
+      <p class="gombsor"><a class="gomb" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shelby%27s%20Gin%20Bar%2C%209400%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022." rel="noopener" data-i18n="utvonal">Útvonaltervezés</a></p>
+      <div class="terkep" data-terkep="https://www.google.com/maps?q=Shelby%27s%20Gin%20Bar%2C%20Sopron%2C%20V%C3%A1rker%C3%BClet%2022&amp;output=embed">
+        <p><span data-i18n="terkepP">A térkép a Google szolgáltatása, és csak kattintásra töltődik be.</span><br>
+        <button class="link" type="button" data-cim="Térkép" data-i18n="terkepGo">Térkép betöltése</button></p>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="labresz">
-  <div class="labresz__logo" role="img" aria-label="Shelby's Gin Bar"><img src="img/logo-word.svg" width="3387" height="1710" alt="" loading="lazy"><span class="csillogas" aria-hidden="true"></span></div>
-  <p class="labresz__cim">9400 Sopron, Várkerület 22.<br><a href="tel:+36709053604">+36 70 905 3604</a></p>
+  <img class="labresz__logo" src="img/logo-word.svg?v=13" width="3387" height="1710" alt="Shelby's Gin Bar" loading="lazy">
+  <p>9400 Sopron, Várkerület 22.<br><a href="tel:+36709053604">+36 70 905 3604</a></p>
   <p class="labresz__jogi"><a href="jogi.html#impresszum" data-i18n="ftImp">Impresszum</a> <a href="jogi.html#adatkezeles" data-i18n="ftPriv">Adatkezelés</a> <a href="jogi.html#sutik" data-i18n="ftCook">Sütik</a></p>
   <p class="labresz__kicsi"><span data-i18n="ftFoto">A fotók a bár Instagram- és Facebook-oldaláról, illetve vendégek Google-feltöltéseiből valók, színkorrigálva.</span> <span data-i18n="ft18">18 éven aluliakat alkohollal nem szolgálunk ki.</span> <!-- keszito --><!-- /keszito --></p>
 </footer>
 
 <script src="js/oldal.js"></script>
-<script src="js/szovegek.js?v=12"></script>
-<script src="js/vendor/gsap.min.js" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/szovegek.js?v=13"></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/kit.js?v=12" defer></script>
-<script src="js/main.js?v=12" defer></script>
+<script src="js/kit.js?v=13" defer></script>
+<script src="js/main.js?v=13" defer></script>
 </body>
 </html>
