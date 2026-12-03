@@ -241,3 +241,7 @@ html.erinto .pince__felirat{display:none}
 html.erinto .ginek__sor{--slot:54vw}
 .nyitva__ajto img{transition:filter 1.4s var(--ease-out)}
 .nyitva__ajto.is-zarva img{filter:brightness(.32) saturate(.55)}
+.velemeny__ir{margin-top:clamp(40px,6vw,72px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.velemeny__ir p{margin:0;color:var(--halvany)}
+.velemeny__gomb{display:inline-block;padding:14px 28px;border:1px solid color-mix(in srgb,var(--kiemelo) 70%,transparent);border-radius:999px;color:var(--kiemelo);text-decoration:none;font-size:1rem;transition:background-color .4s var(--ease-out),color .4s var(--ease-out)}
+.velemeny__gomb:hover,.velemeny__gomb:focus-visible{background:var(--kiemelo);color:var(--hatter)}
