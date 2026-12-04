@@ -10,7 +10,8 @@
   var DAYS = [['vasárnap', 'Sonntag', 'Sunday'], ['hétfő', 'Montag', 'Monday'], ['kedd', 'Dienstag', 'Tuesday'], ['szerda', 'Mittwoch', 'Wednesday'], ['csütörtök', 'Donnerstag', 'Thursday'], ['péntek', 'Freitag', 'Friday'], ['szombat', 'Samstag', 'Saturday']];
   K.DAYS = DAYS;
   function mins(s) { if (!s) return -1; var p = s.split(':'); return +p[0] * 60 + +p[1]; }
-  function hm(s) { var m = mins(s) % 1440; return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
+  /* 24:00 = éjfél marad 24:00; éjfél után 02:00 (két jegyű óra, így az oszlop egyenes) */
+  function hm(s) { var m0 = mins(s), m = m0 === 1440 ? 1440 : m0 % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
   K.openStatus = function () {
     var b = K.bud(), h = day(b, 0), hy = day(b, -1);
     if (hy[1] && mins(hy[1]) > 1440 && b.m < mins(hy[1]) - 1440) return { open: true, till: hy[1] };

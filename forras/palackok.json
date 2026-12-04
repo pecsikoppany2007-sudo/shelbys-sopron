@@ -1,0 +1,30 @@
+{
+ "ginmare": {
+  "ar": 0.4059,
+  "szin": "#fff0de"
+ },
+ "botanist": {
+  "ar": 0.3131,
+  "szin": "#fff3da"
+ },
+ "bobbys": {
+  "ar": 0.2593,
+  "szin": "#fff3dc"
+ },
+ "michler": {
+  "ar": 0.3732,
+  "szin": "#ffd57b"
+ },
+ "tanqueray": {
+  "ar": 0.3571,
+  "szin": "#a2ff9d"
+ },
+ "opihr": {
+  "ar": 0.4307,
+  "szin": "#fff0d2"
+ },
+ "whitley": {
+  "ar": 0.3532,
+  "szin": "#ff7271"
+ }
+}

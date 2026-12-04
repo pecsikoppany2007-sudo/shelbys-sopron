@@ -40,7 +40,7 @@ window.OLDAL = {
  ],
  "kivetelek": {},
  "intro": {
-  "be": true,
+  "be": false,
   "sor1": "Sopron, Várkerület 22.",
   "felirat": [
    "",

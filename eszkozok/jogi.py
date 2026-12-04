@@ -64,7 +64,7 @@ NAIH3 = (NAIH, NAIH.replace('postacím', 'Postanschrift').replace('telefon', 'Te
 
 # ---------------------------------------------------------------- impresszum
 imp = [
-    ('p', J(S3('A weboldal üzemeltetője és a(z) |Betreiber der Website und von |The website and '), (nev,) * 3, S3(' fenntartója:|:| are run by:'))),
+    ('p', J(S3('A weboldal üzemeltetője és ' + ('az ' if nev[:1].upper() in 'AÁEÉIÍOÓÖŐUÚÜŰ' else 'a ') + '|Betreiber der Website und von |The website and '), (nev,) * 3, S3(' fenntartója:|:| are run by:'))),
     ('dl', [
         (S3('Üzemeltető (egyéni vállalkozó)|Betreiber (Einzelunternehmer)|Operator (sole trader)') if egyeni else S3('Üzemeltető cég|Betreiberfirma|Operating company'), own('nev')),
         (S3('Székhely|Sitz|Registered office'), own('szekhely')),
@@ -175,7 +175,7 @@ priv += [
             S3('. Bírósághoz is fordulhat; a pert a lakóhelye vagy tartózkodási helye szerinti törvényszék előtt is megindíthatja.|. Sie können sich auch an ein Gericht wenden; die Klage kann auch beim Gericht Ihres Wohn- oder Aufenthaltsortes erhoben werden.|. You can also go to court; you may bring the case before the regional court of your place of residence or stay.'))),
     ('h3', S3('Adatbiztonság|Datensicherheit|Security')),
     ('p', S3('Az oldal titkosított kapcsolaton (HTTPS) érhető el. Az Ön által megadott adatokhoz csak azok férnek hozzá, akiknek a munkájukhoz szükséges.|Die Seite ist nur über eine verschlüsselte Verbindung (HTTPS) erreichbar. Auf Ihre Angaben greifen nur die Personen zu, die sie für ihre Arbeit brauchen.|The site is only served over an encrypted connection (HTTPS). Only people who need your details for their work can see them.')),
-    ('p', J(S3('Hatályos: |Gültig ab: |Effective from: '), tuple(CFG.get('hatalyos', ['', '', ''])), '. ', S3('Ha a weboldal változik, ezt a tájékoztatót is frissítjük.|Wenn sich die Website ändert, aktualisieren wir diese Erklärung.|If the website changes, we update this notice.'))),
+    ('p', J(S3('Hatályos: |Gültig ab: |Effective from: '), tuple(h.rstrip('.') for h in CFG.get('hatalyos', ['', '', ''])), '. ', S3('Ha a weboldal változik, ezt a tájékoztatót is frissítjük.|Wenn sich die Website ändert, aktualisieren wir diese Erklärung.|If the website changes, we update this notice.'))),
 ]
 
 # ---------------------------------------------------------------- sütik
@@ -236,6 +236,7 @@ def build(indexed=False):
 <meta name="description" content="{nev}: impresszum, adatkezelési tájékoztató, sütik.">
 {robots}<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/kit.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
 .jogi{{max-width:760px;margin:0 auto;padding:48px 16px 96px}}
 .jogi h1{{font:400 clamp(2rem,6vw,3.2rem)/1.1 var(--betu-cim);margin:.4em 0 .3em}}
