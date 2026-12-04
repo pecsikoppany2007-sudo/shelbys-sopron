@@ -52,8 +52,8 @@
         }).join('') + '</ul></div>';
     }).join('');
   }
-  K.onLang(itallap);
   K.setLang(K.lang, false);
+  itallap();
   if (K.renderHours) K.renderHours();
 
   /* ma este: egy mondat a bevezetőben és a nyitvatartásnál */
@@ -156,20 +156,61 @@
   if ('ResizeObserver' in window) new ResizeObserver(meres).observe(document.body);
   meres();
 
-  /* képek: egyszer előjönnek, amikor a harmaduk látszik */
+  /* „a szem hozzászokik a sötéthez”: képek és szövegek egyszer előjönnek a homályból */
+  var io = null, latottKat = [];
   if ('IntersectionObserver' in window && !K.reduced) {
     K.html.classList.add('mozog');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-lat'); io.unobserve(e.target); } });
-    }, { threshold: 0.25 });
-    K.$$('.kep').forEach(function (k) { io.observe(k); });
+    io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-lat'); io.unobserve(e.target);
+        if (e.target.classList.contains('kat')) latottKat[e.target.getAttribute('data-k')] = 1;
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+    K.$$('.kep, .sotet').forEach(function (k) { io.observe(k); });
+  }
+  function figyelKat() {
+    K.$$('.kat').forEach(function (k, n) {
+      k.setAttribute('data-k', n);
+      K.$$('li', k).forEach(function (li, i) { li.style.setProperty('--i', i); });
+      if (!io || latottKat[n]) k.classList.add('is-lat'); else io.observe(k);
+    });
+  }
+  figyelKat();
+  K.onLang(function () { itallap(); figyelKat(); });
+
+  /* bevezető: a kép lassan elúszik a szöveg mögött (csak egérrel) */
+  var bKep = K.$('.bevezet__kep img'), bSec = K.$('.bevezet');
+  if (bKep && bSec && !erinto && !K.reduced) {
+    var bRaj = function () {
+      var r = bSec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      var k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      bKep.style.transform = 'translate3d(0,' + (k * -38).toFixed(1) + 'px,0) scale(1.08)';
+    };
+    addEventListener('scroll', bRaj, { passive: true }); addEventListener('resize', bRaj); bRaj();
   }
 
-  /* vélemények: egyszerre egy idézet, magától lapoz, amíg valaki egy névre nem kattint */
-  var idz = K.$$('.idezet'), igb = K.$$('[data-idezetgombok] button'), iAkt = 0, iT = 0;
-  function idezet(i) { iAkt = i; idz.forEach(function (q, j) { q.classList.toggle('is-be', j === i); }); igb.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); }); }
-  igb.forEach(function (b, j) { b.addEventListener('click', function () { clearInterval(iT); idezet(j); }); });
-  if (!K.reduced) iT = setInterval(function () { idezet((iAkt + 1) % idz.length); }, 8000);
+  /* lent a pincében: a szakasz megáll, a képek egymás után egy-egy fényfoltból bontakoznak ki a sötétben */
+  var pSec = K.$('[data-pince]'), pk = K.$$('.pkep'), pAkt = -2;
+  function pinceRaj() {
+    if (!pSec || !pk.length) return;
+    var r = pSec.getBoundingClientRect(), hossz = r.height - innerHeight;
+    var i = r.top > innerHeight * .3 ? -1 : Math.min(pk.length - 1, Math.max(0, Math.floor((-r.top + innerHeight * .3) / Math.max(1, hossz + innerHeight * .3) * pk.length)));
+    if (i === pAkt) return; pAkt = i;
+    pk.forEach(function (f, j) { f.classList.toggle('is-be', j <= i && j >= i - 1 ? j === i : false); f.classList.toggle('is-volt', j === i - 1); });
+  }
+  if (pSec) {
+    K.html.classList.add('pince-allo');
+    addEventListener('scroll', pinceRaj, { passive: true }); addEventListener('resize', pinceRaj); pinceRaj();
+  }
+
+  /* vélemények: egyszerre egy idézet, nevek nélkül; magától lapoz, a gomb a következőre visz */
+  var idz = K.$$('.idezet'), iAkt = 0, iT = 0, kov = K.$('[data-kovetkezo]');
+  function idezet(i) { iAkt = i; idz.forEach(function (q, j) { q.classList.toggle('is-be', j === i); }); }
+  function idoz() { clearInterval(iT); if (!K.reduced) iT = setInterval(function () { idezet((iAkt + 1) % idz.length); }, 9000); }
+  if (kov) kov.addEventListener('click', function () { idezet((iAkt + 1) % idz.length); idoz(); });
+  if (idz.length) { idezet(0); idoz(); }
 
   /* a fal: a kurzor egy gyertyát visz. A fény magától is lobog (zajból, nem szabályos ritmusban), néha megbicsaklik,
      gyors mozgásra meginog és elhalványul, mint egy vitt gyertya lángja, megállva lassan megnyugszik. Érintőn a görgetés ingatja. */
@@ -217,34 +258,79 @@
   /* füst (js/fust.js): csak ha van rendes videokártya, nincs adatspórolás és nem kérték a mozgás csökkentését */
   var fustOk = !!window.Fust && !K.reduced && !(navigator.connection && navigator.connection.saveData) && !(navigator.deviceMemory && navigator.deviceMemory <= 2);
 
-  /* nyitókép: lassan gomolygó füst a logó mögött, mint egy szivarfüstös pincében; az egér belekavar */
-  var hero = K.$('.hero'), heroCv = K.$('.hero__fust'), hFust = null;
-  if (fustOk && hero && heroCv) {
-    var forras = [[.14, .92, 0], [.36, .96, 1.4], [.58, .93, 2.9], [.84, .95, 4.3]];
+  /* nyitókép: a logó görgetésre felrepül a fejléc bal felső sarkába (egérrel a görgetéshez kötve, érintőn kisimítva),
+     ott átadja a helyét a fejléc logójának */
+  var hero = K.$('.hero'), heroCv = K.$('.hero__fust'), hImg = K.$('.hero__cim img'), fImg = K.$('.fejlec__logo img'), hFust = null;
+  var L0 = null, L1 = null, lp = -1, logoNow = { x: 0, y: 0, w: 0, h: 0, p: 0 };
+  function logoMer() {
+    if (!hImg || !fImg) return;
+    hImg.style.transform = 'none';
+    var r = hImg.getBoundingClientRect(), f = fImg.getBoundingClientRect();
+    L0 = { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; L1 = { x: f.left, y: f.top, w: f.width };
+    lp = -1; logoRaj();
+  }
+  function logoRaj() {
+    if (!L0) return;
+    var p = Math.min(1, Math.max(0, scrollY / (innerHeight * .55)));
+    var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    var k = 1 + (L1.w / L0.w - 1) * e, x = (L1.x - L0.x) * e, y = L0.y + (L1.y - L0.y) * e - (L0.y - scrollY);
+    if (p !== lp) { hImg.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')'; lp = p; }
+    K.html.classList.toggle('logo-fent', p >= 1);
+    logoNow = { x: L0.x + x, y: L0.y - scrollY + y, w: L0.w * k, h: L0.h * k, p: p };
+  }
+  if (hImg && fImg) {
+    K.html.classList.add('logo-repul');
+    addEventListener('scroll', logoRaj, { passive: true });
+    addEventListener('resize', logoMer);
+    if (document.readyState === 'complete') logoMer(); else addEventListener('load', logoMer);
+    logoMer();
+  }
+
+  /* füst a logó mögül: a logó betűinek alakjából száll fel, nem pontokból. A betűk pontjait egyszer kiolvassuk
+     a logó képéből, és minden képkockán ezekből néhány véletlen helyről engedünk fel kevés meleg füstet. */
+  function logoPontok(kesz) {
+    var im = new Image(); im.onload = function () {
+      var W = 260, H = Math.round(W * im.naturalHeight / im.naturalWidth), c = document.createElement('canvas'); c.width = W; c.height = H;
+      var x = c.getContext('2d'); x.drawImage(im, 0, 0, W, H);
+      var d = x.getImageData(0, 0, W, H).data, pt = [];
+      for (var yy = 1; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
+        var i = (yy * W + xx) * 4;
+        /* csak a betűk felső széle: ahol a pont tele van, de fölötte üres (onnan bukik ki a füst) */
+        if (d[i + 3] > 128 && d[i + 3 - W * 4] < 60) pt.push(xx / W, yy / H);
+      }
+      kesz(pt);
+    };
+    im.src = hImg.currentSrc || hImg.src;
+  }
+  if (fustOk && hero && heroCv && hImg) logoPontok(function (pt) {
+    var n = pt.length / 2;
+    if (!n) return;
     hFust = window.Fust(heroCv, {
-      sim: erinto ? 80 : 128, dye: erinto ? 320 : 512, iters: erinto ? 10 : 16, scale: erinto ? .5 : .6,
-      buoy: .5, weight: .02, wind: .07, curl: 26, velDiss: .35, smokeDiss: .26, heatDiss: .5, dens: 1.6, opacity: .78, fadeTop: .12,
-      cool: [.52, .54, .58], warm: [.74, .66, .58], warm0: 6,
+      sim: erinto ? 80 : 128, dye: erinto ? 360 : 560, iters: erinto ? 10 : 16, scale: erinto ? .5 : .6,
+      buoy: .8, weight: .02, wind: .06, curl: 24, velDiss: .4, smokeDiss: .3, heatDiss: .5, dens: 2.2, opacity: .9, fadeTop: .06,
+      cool: [.52, .54, .58], warm: [.74, .66, .58], warm0: 5,
       emit: function (t, dt, add) {
-        forras.forEach(function (f) {
-          var e = .5 + .5 * Math.sin(t * .37 + f[2]);
-          if (e < .2) return;
-          add(f[0] + Math.sin(t * .23 + f[2]) * .05, f[1], .016, Math.sin(t * .7 + f[2]) * .08, -.14, e * 4 * dt, e * 4 * dt);
-        });
+        if (!L0 || logoNow.p >= 1) return;
+        var r = heroCv.getBoundingClientRect(), lw = logoNow.w || L0.w, lh = logoNow.h || L0.h;
+        var lx = (logoNow.w ? logoNow.x : L0.x) - r.left, ly = (logoNow.w ? logoNow.y : L0.y - scrollY) - r.top;
+        for (var j = 0; j < 24; j++) {
+          var q = (Math.random() * n | 0) * 2, u = pt[q], v = pt[q + 1];
+          /* a füst sűrűsége lassan hullámzik végig a felirat mentén, így nem egyenletes lepel */
+          var w = .35 + .65 * Math.max(0, Math.sin(t * .45 + u * 7.5) * .5 + Math.sin(t * .21 - u * 3.1) * .5);
+          add((lx + u * lw) / r.width, (ly + v * lh) / r.height, .013, (Math.random() - .5) * .06, -.12, w * 20 * dt, w * 14 * dt);
+        }
       }
     });
-    if (!hFust) heroCv.hidden = true;
-    else {
-      new IntersectionObserver(function (es) { es[0].isIntersecting ? hFust.start() : hFust.stop(); }, { rootMargin: '20%' }).observe(hero);
-      addEventListener('resize', function () { hFust.resize(); });
-      var hEl = null;
-      if (!erinto) hero.addEventListener('pointermove', function (e) {
-        var r = heroCv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        if (hEl) hFust.stir(x, y, (x - hEl[0]) * r.width / r.height * 18, (y - hEl[1]) * 18, .05);
-        hEl = [x, y];
-      });
-    }
-  }
+    if (!hFust) { heroCv.hidden = true; return; }
+    new IntersectionObserver(function (es) { es[0].isIntersecting ? hFust.start() : hFust.stop(); }, { rootMargin: '20%' }).observe(hero);
+    addEventListener('resize', function () { hFust.resize(); });
+    var hEl = null;
+    if (!erinto) hero.addEventListener('pointermove', function (e) {
+      var r = heroCv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (hEl) hFust.stir(x, y, (x - hEl[0]) * r.width / r.height * 18, (y - hEl[1]) * 18, .05);
+      hEl = [x, y];
+    });
+  });
 
   /* gombok: a szó betűire bontva (egymás után melegszenek fel); rámutatásra füst száll fel a szóból, nyomásra kifújja */
   function bont(g) {

@@ -106,18 +106,21 @@
     function draw() { gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
 
     /* splats, in canvas coordinates: x 0..1 from the left, y 0..1 from the top; velocities in canvas heights per second */
-    var spA = new Float32Array(32), saA = new Float32Array(32), ns = 0;
+    var MAX = 48, spA = new Float32Array(MAX * 4), saA = new Float32Array(MAX * 4), ns = 0;
     function add(x, y, r, vx, vy, smoke, heat) {
-      if (ns >= 8) return;
+      if (ns >= MAX) return;
       var i = ns * 4;
       spA[i] = x; spA[i + 1] = 1 - y; spA[i + 2] = r * r; spA[i + 3] = 0;
       saA[i] = vx * shh; saA[i + 1] = -vy * shh; saA[i + 2] = smoke || 0; saA[i + 3] = heat || 0;
       ns++;
     }
+    /* nyolcasával egy menetben, több menetben ha több a folt */
     function splat(tgt, mode, tx) {
-      var u = use('splat', tgt.w, tx); tex(u.uT, tgt.r);
-      gl.uniform1f(u.asp, W / Hh); gl.uniform1i(u.n, ns); gl.uniform1i(u.mode, mode);
-      gl.uniform4fv(u.sp, spA); gl.uniform4fv(u.sa, saA); draw(); tgt.swap();
+      for (var o0 = 0; o0 < ns; o0 += 8) {
+        var u = use('splat', tgt.w, tx); tex(u.uT, tgt.r);
+        gl.uniform1f(u.asp, W / Hh); gl.uniform1i(u.n, Math.min(8, ns - o0)); gl.uniform1i(u.mode, mode);
+        gl.uniform4fv(u.sp, spA.subarray(o0 * 4, o0 * 4 + 32)); gl.uniform4fv(u.sa, saA.subarray(o0 * 4, o0 * 4 + 32)); draw(); tgt.swap();
+      }
     }
 
     var cool = o.cool || [0.6, 0.58, 0.56], warm = o.warm || [0.98, 0.62, 0.36];

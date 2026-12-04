@@ -35,7 +35,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 <link rel="preload" as="image" href="img/p-lepcso-1400.webp" imagesrcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w" imagesizes="100vw">
 <link rel="preload" href="fonts/old-standard-tt-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/kit.css?v=9">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
 <div class="fal" aria-hidden="true"><div class="fal__kep"></div><div class="fal__szin"></div><div class="fal__lang"></div><div class="fal__sotet"></div></div>
@@ -69,8 +69,9 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
   </section>
 
   <section class="bevezet" aria-labelledby="bevH">
-    <h2 id="bevH" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h2>
-    <div class="bevezet__jobb">
+    <h2 id="bevH" class="bevezet__cim sotet" data-i18n="h1">Gin bár Sopronban, a Várkerület&nbsp;22. pincéjében</h2>
+    <figure class="bevezet__kep sotet"><img src="img/nyito-700.webp" srcset="img/nyito-700.webp 700w, img/nyito-1060.webp 1060w" sizes="(min-width: 901px) 30vw, 80vw" width="1060" height="1185" loading="lazy" decoding="async" alt="Egy palack Harahorn gin két metszett kristálypohár között a sötét pulton" data-i18n-attr="alt:altHero"></figure>
+    <div class="bevezet__jobb sotet">
       <p data-i18n="bevP">Ötven féle gin és koktélok egy boltíves pincében. Az ajtó a Várkerületről nyílik, a bár a lépcső alján van.</p>
       <p class="elo" data-elo></p>
       <p class="gombsor"><a class="gomb" href="tel:+36709053604" data-i18n="foglal">Asztalfoglalás</a><a class="link" href="tel:+36709053604">+36 70 905 3604</a></p>
@@ -99,25 +100,27 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
     </div>
   </section>
 
-  <section class="pince" id="pince" aria-labelledby="pinceH">
+  <section class="pince" id="pince" aria-labelledby="pinceH" data-pince>
+   <div class="pince__ragad">
     <div class="pince__szoveg">
       <h2 id="pinceH" data-i18n="pinceH">Lent a pincében</h2>
       <p data-i18n="pinceP">Az utcai ajtóból lépcső visz le a boltíves pincébe. A falak kőből és téglából vannak, a pult mögött vörös fény ég, a fülkékben gyertya és gin. Nyáron is hűvös marad.</p>
     </div>
-    <div class="pince__kepek">
-      <figure class="kep kep--0"><img src="img/p-lepcso-1400.webp" srcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w" sizes="(min-width: 901px) 54vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Lépcső le a pincébe kovácsoltvas korláttal, alul lámpásban gyertya ég, mellette a pult vörös fénye" data-i18n-attr="alt:altLepcso"></figure>
-      <figure class="kep kep--1"><img src="img/p-pult-1400.webp" srcset="img/p-pult-1400.webp 1400w, img/p-pult-2400.webp 2400w" sizes="(min-width: 901px) 54vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="A pult: mögötte vörösen világító polcok ginnel, fölötte lógó poharak, előtte a vörös fényű pultlap" data-i18n-attr="alt:altPult"></figure>
-      <figure class="kep kep--2"><img src="img/p-fulke-1400.webp" srcset="img/p-fulke-1400.webp 1400w, img/p-fulke-2400.webp 2400w" sizes="(min-width: 901px) 38vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Kőfülke a boltív alatt: talpas pohárban gin-tonik, mellette lámpás, mécsesek és egy fehér Amuerte palack" data-i18n-attr="alt:altFulke"></figure>
-      <figure class="kep kep--3"><img src="img/p-gyertya-1400.webp" srcset="img/p-gyertya-1400.webp 1400w, img/p-gyertya-2400.webp 2400w" sizes="(min-width: 901px) 32vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Gyertyatartó egy kőfülkében, előtte sorban Amuerte, Brockmans és Hendrick’s palackok" data-i18n-attr="alt:altGyertya"></figure>
-      <figure class="kep kep--4"><img src="img/p-boltiv-1400.webp" srcset="img/p-boltiv-1400.webp 1400w, img/p-boltiv-2400.webp 2400w" sizes="(min-width: 901px) 54vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Négy gin a pulton, Tanqueray Royale, Ginato, Windspiel és Macaronesian White, fölöttük téglaboltozat és kovácsoltvas csillár" data-i18n-attr="alt:altBoltiv"></figure>
+    <div class="pince__kepek" data-pincekepek>
+      <figure class="pkep" style="--lx:42%;--ly:86%"><img src="img/p-lepcso-1400.webp" srcset="img/p-lepcso-1400.webp 1400w, img/p-lepcso-2400.webp 2400w" sizes="(min-width: 901px) 62vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Lépcső le a pincébe kovácsoltvas korláttal, alul lámpásban gyertya ég, mellette a pult vörös fénye" data-i18n-attr="alt:altLepcso"></figure>
+      <figure class="pkep" style="--lx:44%;--ly:48%"><img src="img/p-pult-1400.webp" srcset="img/p-pult-1400.webp 1400w, img/p-pult-2400.webp 2400w" sizes="(min-width: 901px) 62vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="A pult: mögötte vörösen világító polcok ginnel, fölötte lógó poharak, előtte a vörös fényű pultlap" data-i18n-attr="alt:altPult"></figure>
+      <figure class="pkep" style="--lx:52%;--ly:34%"><img src="img/p-fulke-1400.webp" srcset="img/p-fulke-1400.webp 1400w, img/p-fulke-2400.webp 2400w" sizes="(min-width: 901px) 62vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Kőfülke a boltív alatt: talpas pohárban gin-tonik, mellette lámpás, mécsesek és egy fehér Amuerte palack" data-i18n-attr="alt:altFulke"></figure>
+      <figure class="pkep" style="--lx:36%;--ly:18%"><img src="img/p-gyertya-1400.webp" srcset="img/p-gyertya-1400.webp 1400w, img/p-gyertya-2400.webp 2400w" sizes="(min-width: 901px) 62vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Gyertyatartó egy kőfülkében, előtte sorban Amuerte, Brockmans és Hendrick’s palackok" data-i18n-attr="alt:altGyertya"></figure>
+      <figure class="pkep" style="--lx:28%;--ly:10%"><img src="img/p-boltiv-1400.webp" srcset="img/p-boltiv-1400.webp 1400w, img/p-boltiv-2400.webp 2400w" sizes="(min-width: 901px) 62vw, 100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="Négy gin a pulton, Tanqueray Royale, Ginato, Windspiel és Macaronesian White, fölöttük téglaboltozat és kovácsoltvas csillár" data-i18n-attr="alt:altBoltiv"></figure>
     </div>
+   </div>
   </section>
 
   <section class="itallap" id="itallap" aria-labelledby="itallapH">
     <div class="itallap__bal">
       <h2 id="itallapH" data-i18n="itallapH">Itallap</h2>
       <p data-i18n="itallapP">Az árak forintban, a bárban használt itallap szerint, és változhatnak. A többi ginről a pultnál kérdezzen.</p>
-      <figure class="kep itallap__kep"><img src="img/herom-900.webp" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w" sizes="(min-width: 901px) 30vw, 100vw" width="1400" height="1750" loading="lazy" decoding="async" alt="A pulton a Shelby’s Gin Bar itallapja, egy Oude Genever palack és két metszett kristálypohár" data-i18n-attr="alt:altItallap"></figure>
+      <figure class="kep itallap__kep sotet"><img src="img/herom-900.webp" srcset="img/herom-900.webp 900w, img/herom-1400.webp 1400w" sizes="(min-width: 901px) 30vw, 100vw" width="1400" height="1750" loading="lazy" decoding="async" alt="A pulton a Shelby’s Gin Bar itallapja, egy Oude Genever palack és két metszett kristálypohár" data-i18n-attr="alt:altItallap"></figure>
     </div>
     <div class="itallap__lista" data-itallap></div>
   </section>
@@ -125,16 +128,12 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
   <section class="velemeny" id="velemenyek" aria-labelledby="velH">
     <div class="velemeny__belul">
       <h2 id="velH" data-i18n="velH">Vélemények</h2>
-      <div class="velemeny__lista">
+      <div class="velemeny__lista" aria-live="polite">
         <blockquote class="idezet is-be"><p>„Minőségi ginek, közben minőségi zenék, kedves kiszolgálás. Mi kell még?”</p></blockquote>
         <blockquote class="idezet"><p>„Hozzáértő pultos, a tulaj egyszemélyben.”</p></blockquote>
         <blockquote class="idezet"><p>„Egy nyári meleg estén tökéletes választásnak bizonyult a hűvös hely.”</p></blockquote>
       </div>
-      <div class="velemeny__nevek" role="group" aria-label="Vélemények" data-i18n-attr="aria-label:velH" data-idezetgombok>
-        <button type="button" aria-pressed="true">Blanka Zsófia</button>
-        <button type="button" aria-pressed="false">Zsolt Zolnay</button>
-        <button type="button" aria-pressed="false">Kinga Wentzel</button>
-      </div>
+      <p class="velemeny__tovabb"><button class="gomb gomb--kicsi" type="button" data-kovetkezo data-i18n="kovVel">Következő vélemény</button></p>
       <p class="velemeny__also"><span data-i18n="velP">5,0 a Google-on, több mint kétszáz értékelés alapján.</span> <a class="gomb gomb--kicsi" href="https://search.google.com/local/writereview?placeid=ChIJD13xaHc9bEcRM-7nS6UxZY8" target="_blank" rel="noopener" data-i18n="irGomb">Írjon véleményt</a></p>
     </div>
   </section>
@@ -169,10 +168,10 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-an
 </footer>
 
 <script src="js/oldal.js"></script>
-<script src="js/szovegek.js?v=16"></script>
+<script src="js/szovegek.js?v=18"></script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/fust.js?v=16" defer></script>
+<script src="js/fust.js?v=18" defer></script>
 <script src="js/kit.js?v=13" defer></script>
-<script src="js/main.js?v=16" defer></script>
+<script src="js/main.js?v=18" defer></script>
 </body>
 </html>
